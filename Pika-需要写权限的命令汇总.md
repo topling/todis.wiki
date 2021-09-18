@@ -1,4 +1,4 @@
-## Pika 需要写权限的命令汇总
+# Pika 需要写权限的命令汇总
 
 
 
@@ -278,6 +278,22 @@
 | 5    | `pkclusteraddtable`     |      |                | <font color=blue>Pika</font> |
 | 6    | `pkclusterdeltable`     |      |                | <font color=blue>Pika</font> |
 | 7    | `pkcluster`             |      |                | <font color=blue>Pika</font> |
+
+
+
+
+
+# `usrblacklist` 配置项
+
+这里已经把上述所有需要写权限的命令添加黑名单了，可以直接复制。
+
+暂时这写了确定为是的命令，不确定的都没写。
+
+
+
+```
+userblacklist : flushall, flushdb, set, del, incr, incrby, incrbyfloat, decr, decrby, getset, append, setnx, setex, psetex, mset, msetnx, setrange, expire, pexpire, expireat, pexpireat, persist, hdel, hset, hincrby, hincrbyfloat, hmset, hsetnx, linsert, lpop, lpush, lpushx, lrem, lset, ltrim, rpop, rpoplpush, rpush, rpushx, setbit, bitop, zadd, zincrby, zrem, zremrangebyrank, zremrangebylex, zremrangebyscore, zpopmax, zpopmin, sadd, spop, srem, sunionstore, sinterstore, sdiffstore, smove, pfadd, pfmerge, geoadd
+```
 
 
 
