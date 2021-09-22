@@ -1,6 +1,3 @@
-# Pika 需要写权限的命令汇总
-
-
 
 * 权限为 <font color=green>???</font> 的表示我不知道其是否需要数据库的写权限。
 * 备注中有 <font color=blue>Pika</font> 的表示这是一个存在于 pika 但不存在于 redis 的指令，在 pika 中的作用与工作原理我并不明确。
