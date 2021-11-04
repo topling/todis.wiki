@@ -78,10 +78,10 @@ ToplingDB 是兼容 RocksDB 的存储引擎，解决了 RocksDB 的诸多问题�
 ### 3.2.2. 插件化
 RocksDB 自身实现了非常基本的插件机制，但其插件机制非常原始，用户必须侵入性地修改代码，才能使用“自定义”的“插件”。
 
-ToplingDB 通过 [旁路插件](/json/side-plugin.md) 解决了这个问题。
+ToplingDB 通过 [旁路插件](https://github.com/topling/rockside/wiki) 解决了这个问题。
 
 ### 3.2.3. 可视化
-依托[旁路插件](/json/side-plugin.md)，在 ToplingDB 内部集成了一个 [Http WebServer](/json/webview.md)，对外展示引擎的各种内部信息。
+依托[旁路插件](https://github.com/topling/rockside/wiki)，在 ToplingDB 内部集成了一个  [Http WebServer](https://github.com/topling/rockside/wiki/WebView)，对外展示引擎的各种内部信息。
 
 ### 3.2.4. 监控指标
 内部集成的 Http WebServer，将 ToplingDB 的各种指标（ticker, histogram 等等），以 Prometheus 的格式开放出去，从而可以在 grafana 中进行监控。
