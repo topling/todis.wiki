@@ -61,7 +61,7 @@ ToplingDB 是兼容 RocksDB 的存储引擎，解决了 RocksDB 的诸多问题�
    * 在公有云上，云厂商的“空闲算力”卖得非常便宜，甚至可以低到 1折
 
 ### 3.2.2. 可检索内存压缩
-[terark-zip](https://github.com/rockeet/terark-zip) 实现了诸多此类算法，曾经的 terarkdb 利用它解决了上述 RocksDB 读取数据的问题（2.2）。
+[topling-zip](https://github.com/rockeet/topling-zip) （fork 自 [terark-zip](https://github.com/bytedance/terark-zip)）实现了诸多此类算法，曾经的 terarkdb 就利用 terark-zip 解决了上述 RocksDB 读取数据的问题（2.2）。
 
 这类压缩算法相比传统的通用（RocksDB 使用的）压缩算法，其压缩（Compact）过程中的 CPU 消耗更大，如果说使用传统压缩算法，写负载中 Compact 占用 80% 的 CPU，那么如果使用这类压缩算法，Compact 将占用 90% 的 CPU。
 
