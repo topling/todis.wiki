@@ -1,8 +1,8 @@
 # Todis 是什么
-* Todis 是 Redis On ToplingDB，兼容 Redis 的分布式数据库。
-* Todis 是基于公有云的托管 Redis 服务，对用户可以[即刻交付，立马可用](https://topling.cn/user-guide)。
-* Todis 性能优异，弹性伸缩，按量付费，价格低廉（内测期间，**完全免费**）。
-* Todis 包含非常丰富、完善的 Grafana 指标监控以及存储引擎观测界面。
+* Todis 是 Redis On ToplingDB，兼容 Redis 的分布式数据库
+* Todis 是基于公有云的托管 Redis 服务，对用户可以[即刻交付，立马可用](https://topling.cn/user-guide)
+* Todis 性能优异，弹性伸缩，按量付费，价格低廉（内测期间，**完全免费**）
+* Todis 包含非常丰富、完善的 Grafana 指标监控以及存储引擎观测界面
 
 # 为什么要使用 Todis
 
