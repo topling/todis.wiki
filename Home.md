@@ -61,10 +61,12 @@ ToplingDB 是兼容 RocksDB 的存储引擎，解决了 RocksDB 的诸多问题�
 ### 3.2.1. 弹性分布式 Compact
 既然 Compact 占了那么多（80% 以上） CPU，那如果我把 Compact 从存储引擎中移走，CPU 不就释放出来了。我们把这个叫做“前台计算与后台计算分离”，这有诸多优点：
 
-1. Compact 计算集群，可以使用“计算型”结点，而前面的 DB 结点，使用“内存型”结点
-2. Compact 计算集群，可以多实例共享，即多个 DB 结点共享一个 Compact 集群
-3. Compact 计算集群，可以使用“空闲算力”，任何有空闲算力的结点，闲着也是闲着，那就执行点 Compact 吧
-   * 在公有云上，云厂商的“空闲算力”卖得非常便宜，甚至可以低到 1折
+1. Compact 计算集群，其单个结点可以随时回收（Compact进程可以随时终止），不会对 DB 产生影响
+2. Compact 计算集群，可以使用“计算型”结点，而前面的 DB 结点，使用“内存型”结点
+3. Compact 计算集群，可以多实例共享，即多个 DB 结点共享一个 Compact 集群
+4. Compact 计算集群，可以使用“空闲算力”，任何有空闲算力的结点，闲着也是闲着，那就执行点 Compact 吧
+   * 大厂的数据中心，从来不缺算力，而是大量的“空闲算力”苦于无处利用
+   * 相比一般大厂，公有云厂商的资源利用率要高得多，然而他们的“空闲算力”卖得非常便宜，甚至可以低至 1折
 
 ### 3.2.2. 可检索内存压缩
 [topling-zip](https://github.com/rockeet/topling-zip) （fork 自 [terark-zip](https://github.com/bytedance/terark-zip)）实现了诸多此类算法，曾经的 terarkdb 就利用 terark-zip 解决了上述 RocksDB 读取数据的问题（2.2）。
