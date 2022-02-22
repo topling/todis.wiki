@@ -155,16 +155,14 @@
                 <td>代表最旧的未释放的快照的序列数</td>
             </tr>
             <tr title="源码: DB::Properties::kNumFilesAtLevelPrefix
-属性: rocksdb.num-files-at-level<N>
-备注: <N> 代表 0-6 的数字">
+属性: rocksdb.num-files-at-level<N> (<N> 代表 0-6 的数字)">
                 <td>25</td>
                 <td>engine:num_files_at_level<N>
                 </td>
                 <td>第 N 层的文件数</td>
             </tr>
             <tr title="源码: DB::Properties::kCompressionRatioAtLevelPrefix
-属性: rocksdb.compression-ratio-at-level<N>
-备注: <N> 代表 0-6 的数字">
+属性: rocksdb.compression-ratio-at-level<N> (<N> 代表 0-6 的数字)"></tr>
                 <td>26</td>
                 <td>engine:compression_ratio_at_level<N>
                 </td>
