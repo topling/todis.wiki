@@ -1,4 +1,3 @@
-
 <h2>1. engine DB Properties</h2>
 <h3>1.1. common</h3>
 <figure>
@@ -11,139 +10,168 @@
             </tr>
         </thead>
         <tbody>
-            <tr title="source: DB::Properties::kNumImmutableMemTable, property: rocksdb.num-immutable-mem-table">
+            <tr title="源码: DB::Properties::kNumImmutableMemTable
+属性: rocksdb.num-immutable-mem-table">
                 <td>1</td>
                 <td>engine:num_immutable_mem_table</td>
                 <td>尚未被 flush 的不可变 memtables 的数量</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kNumImmutableMemTableFlushed
+属性: rocksdb.num-immutable-mem-table-flushed">
                 <td>2</td>
                 <td>engine:num_immutable_mem_table_flushed</td>
                 <td>已经 flush 完成的不可变 memtables 的数量</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kNumRunningFlushes
+属性: rocksdb.num-running-flushes">
                 <td>3</td>
                 <td>engine:num_running_flushes</td>
                 <td>正在运行的 flush 数量</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kNumRunningCompactions
+属性: rocksdb.num-running-compactions">
                 <td>4</td>
                 <td>engine:num_running_compactions</td>
                 <td>正在运行的 compactions 数量</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kCurSizeActiveMemTable
+属性: rocksdb.cur-size-active-mem-table">
                 <td>5</td>
                 <td>engine:cur_size_active_mem_table</td>
                 <td>当前活跃的 memtable 的大概大小（字节）</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kCurSizeAllMemTables
+属性: rocksdb.cur-size-all-mem-tables">
                 <td>6</td>
                 <td>engine:cur_size_all_mem_tables</td>
                 <td>当前活跃的 memtable 和暂未 flush 的不可变 memtable 的总的大概大小（字节）</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kSizeAllMemTables
+属性: rocksdb.size-all-mem-tables">
                 <td>7</td>
                 <td>engine:size_all_mem_tables</td>
                 <td>&nbsp;</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kNumEntriesActiveMemTable
+属性: rocksdb.num-entries-active-mem-table">
                 <td>8</td>
                 <td>engine:num_entries_active_mem_table</td>
                 <td>当前活跃的 memtable 中的条目数量</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kNumEntriesImmMemTables
+属性: rocksdb.num-entries-imm-mem-tables">
                 <td>9</td>
                 <td>engine:num_entries_imm_mem_tables</td>
                 <td>没有 flush 的不可变 memtable 中的条目数量</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kNumDeletesActiveMemTable
+属性: rocksdb.num-deletes-active-mem-table">
                 <td>10</td>
                 <td>engine:num_deletes_active_mem_table</td>
                 <td>当前活跃的 memtable 中的删除的条目数量</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kNumDeletesImmMemTables
+属性: rocksdb.num-deletes-imm-mem-tables">
                 <td>11</td>
                 <td>engine:num_deletes_imm_mem_tables</td>
                 <td>在尚未 flush 的不可变 memtable 中的删除的条目数量</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kEstimateNumKeys
+属性: rocksdb.estimate-num-keys">
                 <td>12</td>
                 <td>engine:estimate_num_keys</td>
                 <td>估计的在活跃的 memtable、未 flush 的不可变 memtable 和存储介质中的 key 的数量</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kEstimateTableReadersMem
+属性: rocksdb.estimate-table-readers-mem">
                 <td>13</td>
                 <td>engine:estimate_table_readers_mem</td>
                 <td>读 SST 时使用的内存的大概大小，不包括块缓存（如 filter 和 index 块）</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kEstimateLiveDataSize
+属性: rocksdb.estimate-live-data-size">
                 <td>14</td>
                 <td>engine:estimate_live_data_size</td>
                 <td>&nbsp;</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kEstimatePendingCompactionBytes
+属性: rocksdb.estimate-pending-compaction-bytes">
                 <td>15</td>
                 <td>engine:estimate_pending_compaction_bytes</td>
                 <td>估计的压缩需要重写的字节总数，以使所有级别减小到低于目标大小。除基于级别的压缩外，对其他压缩无效。</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kIsFileDeletionsEnabled
+属性: rocksdb.is-file-deletions-enabled">
                 <td>16</td>
                 <td>engine:is_file_deletions_enabled</td>
                 <td>如果允许删除废弃的文件，其值为 0，否则为非零值。</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kBackgroundErrors
+属性: rocksdb.background-errors">
                 <td>17</td>
                 <td>engine:background_errors</td>
                 <td>后台错误的总数</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kNumLiveVersions
+属性: rocksdb.num-live-versions">
                 <td>18</td>
                 <td>engine:num_live_versions</td>
                 <td>当前版本的数量。&#39; Version &#39;是一个内部数据结构。详情请参阅 version_set.h。更多的当前版本通常意味着更多的SST文件被迭代器或未完成的压缩删除。</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kTotalSstFilesSize
+属性: rocksdb.total-sst-files-size">
                 <td>19</td>
                 <td>engine:total_sst_files_size</td>
                 <td>所有 SST 文件的总大小（字节）</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kLiveSstFilesSize
+属性: rocksdb.live-sst-files-size">
                 <td>20</td>
                 <td>engine:live_sst_files_size</td>
                 <td>属于最新 LSM 树的所有 SST 文件的总大小（字节）。</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kBaseLevel
+属性: rocksdb.base-level">
                 <td>21</td>
                 <td>engine:base_level</td>
                 <td>L0 的数据将被压缩至的 level 数</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kNumSnapshots
+属性: rocksdb.num-snapshots">
                 <td>22</td>
                 <td>engine:num_snapshots</td>
                 <td>未释放的快照数</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kOldestSnapshotTime
+属性: rocksdb.oldest-snapshot-time">
                 <td>23</td>
                 <td>engine:oldest_snapshot_time</td>
                 <td>代表最旧的未释放的快照的 unix 时间戳的数字</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kOldestSnapshotSequence
+属性: rocksdb.oldest-snapshot-sequence">
                 <td>24</td>
                 <td>engine:oldest_snapshot_sequence</td>
                 <td>代表最旧的未释放的快照的序列数</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kNumFilesAtLevelPrefix
+属性: rocksdb.num-files-at-level<N>
+备注: <N> 代表 0-6 的数字">
                 <td>25</td>
                 <td>engine:num_files_at_level<N>
                 </td>
                 <td>第 N 层的文件数</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kCompressionRatioAtLevelPrefix
+属性: rocksdb.compression-ratio-at-level<N>
+备注: <N> 代表 0-6 的数字">
                 <td>26</td>
                 <td>engine:compression_ratio_at_level<N>
                 </td>
                 <td>第 N 层的数据压缩率（数据压缩率=未压缩的数据大小/压缩后的数据大小，值若为 -1.0 表示该层没有打开的文件）</td>
             </tr>
-            <tr>
+            <tr title="源码: DB::Properties::kActualDelayedWriteRate
+属性: rocksdb.actual-delayed-write-rate">
                 <td>27</td>
                 <td>engine:actual_delayed_write_rate</td>
                 <td>当前实际的延迟写速率，0 表示不延迟。</td>
