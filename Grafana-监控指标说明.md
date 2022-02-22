@@ -162,7 +162,7 @@
                 <td>第 N 层的文件数</td>
             </tr>
             <tr title="源码: DB::Properties::kCompressionRatioAtLevelPrefix
-属性: rocksdb.compression-ratio-at-level<N> (<N> 代表 0-6 的数字)"></tr>
+属性: rocksdb.compression-ratio-at-level<N> (<N> 代表 0-6 的数字)">
                 <td>26</td>
                 <td>engine:compression_ratio_at_level<N>
                 </td>
