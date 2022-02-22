@@ -66,7 +66,7 @@ ToplingDB 是兼容 RocksDB 的存储引擎，解决了 RocksDB 的诸多问题�
 3. Compact 计算集群，可以多实例共享，即多个 DB 结点共享一个 Compact 集群
 4. Compact 计算集群，可以使用“空闲算力”，任何有空闲算力的结点，闲着也是闲着，那就执行点 Compact 吧
    * 大厂的数据中心，从来不缺算力，而是大量的“空闲算力”苦于无处利用
-   * 相比一般大厂，公有云厂商的资源利用率要高得多，然而他们的“空闲算力”卖得非常便宜，甚至可以低至 1折
+   * 相比一般大厂，公有云厂商的资源利用率要高得多，然而他们的“空闲算力”仍然卖得非常便宜，甚至可以低至 1折
 
 ### 3.2.2. 可检索内存压缩
 [topling-zip](https://github.com/rockeet/topling-zip) （fork 自 [terark-zip](https://github.com/bytedance/terark-zip)）实现了诸多此类算法，曾经的 terarkdb 就利用 terark-zip 解决了上述 RocksDB 读取数据的问题（2.2）。
