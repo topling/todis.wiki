@@ -177,222 +177,351 @@
         </tbody>
     </table>
 </figure>
-<h3>1.2. cfstat</h3>
-<figure>
-    <table>
-        <thead>
-            <tr>
-                <th>序号</th>
-                <th>监控项</th>
-                <th>含义</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>28</td>
-                <td>compaction.L<N>.AvgSec</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>29</td>
-                <td>compaction.L<N>.CompCount</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>30</td>
-                <td>compaction.L<N>.CompMergeCPU</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>31</td>
-                <td>compaction.L<N>.CompSec</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>32</td>
-                <td>compaction.L<N>.CompactedFiles</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>33</td>
-                <td>compaction.L<N>.KeyDrop</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>34</td>
-                <td>compaction.L<N>.KeyIn</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>35</td>
-                <td>compaction.L<N>.MovedGB</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>36</td>
-                <td>compaction.L<N>.NumFiles</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>37</td>
-                <td>compaction.L<N>.RblobGB</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>38</td>
-                <td>compaction.L<N>.ReadGB</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>39</td>
-                <td>compaction.L<N>.ReadMBps</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>40</td>
-                <td>compaction.L<N>.RnGB</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>41</td>
-                <td>compaction.L<N>.Rnp1GB</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>42</td>
-                <td>compaction.L<N>.Score</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>43</td>
-                <td>compaction.L<N>.SizeBytes</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>44</td>
-                <td>compaction.L<N>.WblobGB</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>45</td>
-                <td>compaction.L<N>.WnewGB</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>46</td>
-                <td>compaction.L<N>.WriteAmp</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>47</td>
-                <td>compaction.L<N>.WriteGB</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>48</td>
-                <td>compaction.L<N>.WriteMBps</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>49</td>
-                <td>io_stalls.level0_numfiles</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>50</td>
-                <td>io_stalls.level0_numfiles_with_compaction</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>51</td>
-                <td>io_stalls.level0_slowdown</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>52</td>
-                <td>io_stalls.level0_slowdown_with_compaction</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>53</td>
-                <td>io_stalls.memtable_compaction</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>54</td>
-                <td>io_stalls.memtable_slowdown</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>55</td>
-                <td>io_stalls.slowdown_for_pending_compaction_bytes</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>56</td>
-                <td>io_stalls.stop_for_pending_compaction_bytes</td>
-                <td>&nbsp;</td>
-            </tr>
-            <tr>
-                <td>57</td>
-                <td>io_stalls.total_slowdown</td>
-                <td>&nbsp;</td>
-            </tr>
-        </tbody>
-    </table>
-</figure>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<h3>1.3. level</h3>
-<figure>
-    <table>
-        <thead>
-            <tr>
-                <th>序号</th>
-                <th>监控项</th>
-                <th>含义</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>58</td>
-                <td>data_size</td>
-                <td>数据大小（压缩后的）</td>
-            </tr>
-            <tr>
-                <td>59</td>
-                <td>index_size</td>
-                <td>索引大小（压缩后的）</td>
-            </tr>
-            <tr>
-                <td>60</td>
-                <td>num_data_blocks</td>
-                <td>数据块的数量</td>
-            </tr>
-            <tr>
-                <td>61</td>
-                <td>num_deletions</td>
-                <td>删除的条目数量</td>
-            </tr>
-            <tr>
-                <td>62</td>
-                <td>num_entries</td>
-                <td>现存的条目数量</td>
-            </tr>
-            <tr>
-                <td>63</td>
-                <td>raw_key_size</td>
-                <td>原始的 key 大小（即压缩前的）</td>
-            </tr>
-            <tr>
-                <td>64</td>
-                <td>raw_value_size</td>
-                <td>原始的 value 大小（即压缩前的）</td>
-            </tr>
-        </tbody>
-    </table>
-</figure>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<h2>2. engine statistic</h2>
-<p>&nbsp;</p>
+
+### 1.2. cfstat
+
+| 序号 | 监控项                                          | 含义 |
+| ---- | ----------------------------------------------- | ---- |
+| 28   | compaction.L<N>.AvgSec                          |      |
+| 29   | compaction.L<N>.CompCount                       |      |
+| 30   | compaction.L<N>.CompMergeCPU                    |      |
+| 31   | compaction.L<N>.CompSec                         |      |
+| 32   | compaction.L<N>.CompactedFiles                  |      |
+| 33   | compaction.L<N>.KeyDrop                         |      |
+| 34   | compaction.L<N>.KeyIn                           |      |
+| 35   | compaction.L<N>.MovedGB                         |      |
+| 36   | compaction.L<N>.NumFiles                        |      |
+| 37   | compaction.L<N>.RblobGB                         |      |
+| 38   | compaction.L<N>.ReadGB                          |      |
+| 39   | compaction.L<N>.ReadMBps                        |      |
+| 40   | compaction.L<N>.RnGB                            |      |
+| 41   | compaction.L<N>.Rnp1GB                          |      |
+| 42   | compaction.L<N>.Score                           |      |
+| 43   | compaction.L<N>.SizeBytes                       |      |
+| 44   | compaction.L<N>.WblobGB                         |      |
+| 45   | compaction.L<N>.WnewGB                          |      |
+| 46   | compaction.L<N>.WriteAmp                        |      |
+| 47   | compaction.L<N>.WriteGB                         |      |
+| 48   | compaction.L<N>.WriteMBps                       |      |
+| 49   | io_stalls.level0_numfiles                       |      |
+| 50   | io_stalls.level0_numfiles_with_compaction       |      |
+| 51   | io_stalls.level0_slowdown                       |      |
+| 52   | io_stalls.level0_slowdown_with_compaction       |      |
+| 53   | io_stalls.memtable_compaction                   |      |
+| 54   | io_stalls.memtable_slowdown                     |      |
+| 55   | io_stalls.slowdown_for_pending_compaction_bytes |      |
+| 56   | io_stalls.stop_for_pending_compaction_bytes     |      |
+| 57   | io_stalls.total_slowdown                        |      |
+
+
+
+
+
+### 1.3. level
+
+| 序号 | 监控项          | 含义                            |
+| ---- | --------------- | ------------------------------- |
+| 58   | data_size       | 数据大小（压缩后的）            |
+| 59   | index_size      | 索引大小（压缩后的）            |
+| 60   | num_data_blocks | 数据块的数量                    |
+| 61   | num_deletions   | 删除的条目数量                  |
+| 62   | num_entries     | 现存的条目数量                  |
+| 63   | raw_key_size    | 原始的 key 大小（即压缩前的）   |
+| 64   | raw_value_size  | 原始的 value 大小（即压缩前的） |
+
+
+
+
+
+## 2. engine statistic
+
+### 2.1. histogram
+
+#### 2.1.1. compaction
+
+| 序号 | 监控项                                  | 含义 |
+| ---- | --------------------------------------- | ---- |
+| 65   | engine:compaction:outfile:sync:micros   |      |
+| 66   | engine:compaction:times:cpu_micros      |      |
+| 67   | engine:compaction:times:micros          |      |
+| 68   | engine:subcompaction:setup:times:micros |      |
+| 69   | engine:memtable:compaction:count        |      |
+| 70   | engine:db:flush:micros                  |      |
+| 71   | engine:dcompaction:input:raw:bytes      |      |
+| 72   | engine:dcompaction:input:zip:bytes      |      |
+| 73   | engine:dcompaction:output:file:raw:size |      |
+| 74   | engine:dcompaction:output:file:zip:size |      |
+| 75   | engine:lcompaction:input:raw:bytes      |      |
+| 76   | engine:lcompaction:input:zip:bytes      |      |
+| 77   | engine:lcompaction:output:file:raw:size |      |
+| 78   | engine:lcompaction:output:file:zip:size |      |
+| 79   | engine:numfiles:in:singlecompaction     |      |
+| 80   | engine:num:subcompactions:scheduled     |      |
+
+
+
+#### 2.1.2. common
+
+| 序号 | 监控项                                      | 含义 |
+| ---- | ------------------------------------------- | ---- |
+| 81   | engine:bytes:per:read                       |      |
+| 82   | engine:bytes:per:write                      |      |
+| 83   | engine:bytes:per:multiget                   |      |
+| 84   | engine:cond:wait:nanos                      |      |
+| 85   | engine:hard:rate:limit:delay:count          |      |
+| 86   | engine:l0:slowdown:count                    |      |
+| 87   | engine:num:files:stall:count                |      |
+| 88   | engine:soft:rate:limit:delay:count          |      |
+| 89   | engine:db:get:micros                        |      |
+| 90   | engine:db:multiget:micros                   |      |
+| 91   | engine:db:seek:micros                       |      |
+| 92   | engine:db:write:micros                      |      |
+| 93   | engine:db:write:stall                       |      |
+| 94   | engine:error:handler:autoresume:retry:count |      |
+| 95   | engine:manifest:file:sync:micros            |      |
+| 96   | engine:memtab:construct:nanos               |      |
+| 97   | engine:memtab:write:kv:nanos                |      |
+| 98   | engine:mutex:wait:nanos                     |      |
+| 99   | engine:table:open:io:micros                 |      |
+| 100  | engine:table:sync:micros                    |      |
+| 101  | engine:wal:file:sync:micros                 |      |
+| 102  | engine:write:wal:nanos                      |      |
+| 103  | engine:num:sst:read:per:level               |      |
+| 104  | engine:number:per:multiget                  |      |
+| 105  | engine:sst:batch:size                       |      |
+| 106  | engine:sst:read:micros                      |      |
+| 107  | engine:switch:wal:nanos                     |      |
+
+### 2.2. ticker
+
+#### 2.2.1. simple
+
+| 序号 | 监控项                                            | 含义 |
+| ---- | ------------------------------------------------- | ---- |
+| 108  | engine:bloom:filter:useful                        |      |
+| 109  | engine:bloom:filter:full:positive                 |      |
+| 110  | engine:bloom:filter:full:true:positive            |      |
+| 111  | engine:bloom:filter:micros                        |      |
+| 112  | engine:memtable:hit                               |      |
+| 113  | engine:memtable:miss                              |      |
+| 114  | engine:l0:hit                                     |      |
+| 115  | engine:l1:hit                                     |      |
+| 116  | engine:l2andup:hit                                |      |
+| 117  | engine:compaction:key:drop:new                    |      |
+| 118  | engine:compaction:key:drop:obsolete               |      |
+| 119  | engine:compaction:key:drop:range_del              |      |
+| 120  | engine:compaction:key:drop:user                   |      |
+| 121  | engine:compaction:range_del:drop:obsolete         |      |
+| 122  | engine:compaction:optimized:del:drop:obsolete     |      |
+| 123  | engine:compaction:cancelled                       |      |
+| 124  | engine:number:keys:written                        |      |
+| 125  | engine:number:keys:read                           |      |
+| 126  | engine:number:keys:updated                        |      |
+| 127  | engine:bytes:read                                 |      |
+| 128  | engine:number:db:seek                             |      |
+| 129  | engine:number:db:next                             |      |
+| 130  | engine:number:db:prev                             |      |
+| 131  | engine:number:db:seek:found                       |      |
+| 132  | engine:number:db:next:found                       |      |
+| 133  | engine:number:db:prev:found                       |      |
+| 134  | engine:db:iter:bytes:read                         |      |
+| 135  | engine:no:file:closes                             |      |
+| 136  | engine:no:file:opens                              |      |
+| 137  | engine:no:file:errors                             |      |
+| 138  | engine:l0:slowdown:micros                         |      |
+| 139  | engine:memtable:compaction:micros                 |      |
+| 140  | engine:l0:num:files:stall:micros                  |      |
+| 141  | engine:stall:micros                               |      |
+| 142  | engine:db:cond:wait:nanos                         |      |
+| 143  | engine:db:mutex:wait:nanos                        |      |
+| 144  | engine:rate:limit:delay:millis                    |      |
+| 145  | engine:num:iterators                              |      |
+| 146  | engine:number:multiget:get                        |      |
+| 147  | engine:number:multiget:keys:read                  |      |
+| 148  | engine:number:multiget:bytes:read                 |      |
+| 149  | engine:number:deletes:filtered                    |      |
+| 150  | engine:number:merge:failures                      |      |
+| 151  | engine:bloom:filter:prefix:checked                |      |
+| 152  | engine:bloom:filter:prefix:useful                 |      |
+| 153  | engine:number:reseeks:iteration                   |      |
+| 154  | engine:getupdatessince:calls                      |      |
+| 155  | engine:wal:synced                                 |      |
+| 156  | engine:write:timeout                              |      |
+| 157  | engine:compact:read:marked:bytes                  |      |
+| 158  | engine:compact:read:periodic:bytes                |      |
+| 159  | engine:compact:read:ttl:bytes                     |      |
+| 160  | engine:compact:write:marked:bytes                 |      |
+| 161  | engine:compact:write:periodic:bytes               |      |
+| 162  | engine:compact:write:ttl:bytes                    |      |
+| 163  | engine:number:direct:load:table:properties        |      |
+| 164  | engine:merge:operation:time:nanos                 |      |
+| 165  | engine:filter:operation:time:nanos                |      |
+| 166  | engine:read:amp:estimate:useful:bytes             |      |
+| 167  | engine:read:amp:total:read:bytes                  |      |
+| 168  | engine:number:rate_limiter:drains                 |      |
+| 169  | engine:number:iter:skip                           |      |
+| 170  | engine:number:multiget:keys:found                 |      |
+| 171  | engine:num:iterator:created                       |      |
+| 172  | engine:num:iterator:deleted                       |      |
+| 173  | engine:files:marked:trash                         |      |
+| 174  | engine:files:deleted:immediately                  |      |
+| 175  | engine:error:handler:bg:errro:count               |      |
+| 176  | engine:error:handler:bg:io:errro:count            |      |
+| 177  | engine:error:handler:bg:retryable:io:errro:count  |      |
+| 178  | engine:error:handler:autoresume:count             |      |
+| 179  | engine:error:handler:autoresume:retry:total:count |      |
+| 180  | engine:error:handler:autoresume:success:count     |      |
+| 181  | engine:bytes:written                              |      |
+| 182  | engine:wal:bytes                                  |      |
+| 183  | engine:flush:write:bytes                          |      |
+| 184  | engine:write:self                                 |      |
+| 185  | engine:write:other                                |      |
+| 186  | engine:write:wal                                  |      |
+| 187  | engine:compact:read:bytes                         |      |
+| 188  | engine:compact:write:bytes                        |      |
+| 189  | engine:lcompact:write:bytes:raw                   |      |
+| 190  | engine:dcompact:write:bytes:raw                   |      |
+| 191  | engine:remote:compact:read:bytes                  |      |
+| 192  | engine:remote:compact:write:bytes                 |      |
+| 193  | engine:superversion_acquires                      |      |
+| 194  | engine:superversion_cleanups                      |      |
+| 195  | engine:superversion_releases                      |      |
+
+#### 2.2.2. aggregate
+
+
+
+| 序号 | 监控项        | 含义 |
+| ---- | ------------- | ---- |
+| 196  | write bytes   |      |
+| 197  | write batch   |      |
+| 198  | compact write |      |
+| 199  | compact read  |      |
+| 200  | superversion  |      |
+
+## 3. todis
+
+### 3.1. lengh histogram
+
+| 序号 | 监控项    | 含义 |
+| ---- | --------- | ---- |
+| 201  | key add   |      |
+| 202  | field add |      |
+| 203  | value add |      |
+| 204  | key del   |      |
+| 205  | field del |      |
+| 206  | value del |      |
+
+### 3.2. time histogram
+
+| 序号 | 监控项           | 含义 |
+| ---- | ---------------- | ---- |
+| 207  | append           |      |
+| 208  | bitcount         |      |
+| 209  | bitop            |      |
+| 210  | bitpos           |      |
+| 211  | command          |      |
+| 212  | decr             |      |
+| 213  | decrby           |      |
+| 214  | del              |      |
+| 215  | delvx            |      |
+| 216  | exists           |      |
+| 217  | expire           |      |
+| 218  | expireat         |      |
+| 219  | get              |      |
+| 220  | getbit           |      |
+| 221  | getrange         |      |
+| 222  | getset           |      |
+| 223  | hdel             |      |
+| 224  | hexists          |      |
+| 225  | hget             |      |
+| 226  | hgetall          |      |
+| 227  | hincrby          |      |
+| 228  | hincrbyfloat     |      |
+| 229  | hkeys            |      |
+| 230  | hlen             |      |
+| 231  | hmget            |      |
+| 232  | hmset            |      |
+| 233  | hscan            |      |
+| 234  | hscanx           |      |
+| 235  | hset             |      |
+| 236  | hsetnx           |      |
+| 237  | hstrlen          |      |
+| 238  | hvals            |      |
+| 239  | incr             |      |
+| 240  | incrby           |      |
+| 241  | incrbyfloat      |      |
+| 242  | keys             |      |
+| 243  | lindex           |      |
+| 244  | linsert          |      |
+| 245  | llen             |      |
+| 246  | lpop             |      |
+| 247  | lpush            |      |
+| 248  | lpushx           |      |
+| 249  | lrange           |      |
+| 250  | lrem             |      |
+| 251  | lset             |      |
+| 252  | ltrim            |      |
+| 253  | mget             |      |
+| 254  | mset             |      |
+| 255  | msetnx           |      |
+| 256  | persist          |      |
+| 257  | pexpire          |      |
+| 258  | pexpireat        |      |
+| 259  | pkhrscanrange    |      |
+| 260  | pkhscanrange     |      |
+| 261  | pkrscanrange     |      |
+| 262  | pkscanrange      |      |
+| 263  | pksetexat        |      |
+| 264  | psetex           |      |
+| 265  | pttl             |      |
+| 266  | rpop             |      |
+| 267  | rpoplpush        |      |
+| 268  | rpush            |      |
+| 269  | rpushx           |      |
+| 270  | sadd             |      |
+| 271  | scan             |      |
+| 272  | scanx            |      |
+| 273  | scard            |      |
+| 274  | sdiff            |      |
+| 275  | sdiffstore       |      |
+| 276  | set              |      |
+| 277  | setbit           |      |
+| 278  | setex            |      |
+| 279  | setnx            |      |
+| 280  | setrange         |      |
+| 281  | sinter           |      |
+| 282  | sinterstore      |      |
+| 283  | sismember        |      |
+| 284  | smembers         |      |
+| 285  | smove            |      |
+| 286  | spop             |      |
+| 287  | srandmember      |      |
+| 288  | srem             |      |
+| 289  | sscan            |      |
+| 290  | strlen           |      |
+| 291  | sunion           |      |
+| 292  | sunionstore      |      |
+| 293  | ttl              |      |
+| 294  | type             |      |
+| 295  | zadd             |      |
+| 296  | zcard            |      |
+| 297  | zcount           |      |
+| 298  | zincrby          |      |
+| 299  | zinterstore      |      |
+| 300  | zlexcount        |      |
+| 301  | zrangebyscore    |      |
+| 302  | zrank            |      |
+| 303  | zrem             |      |
+| 304  | zremrangebylex   |      |
+| 305  | zremrangebyrank  |      |
+| 306  | zremrangebyscore |      |
+| 307  | zrevrange        |      |
+| 308  | zrevrangebylex   |      |
+| 309  | zrevrangebyscore |      |
+| 310  | zrevrank         |      |
+| 311  | zscan            |      |
+| 312  | zscore           |      |
+| 313  | zunionstore      |      |
+
+
