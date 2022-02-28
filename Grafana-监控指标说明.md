@@ -181,38 +181,38 @@
 
 ### 1.2. cfstat
 
-| 序号 | 监控项                                          | 含义                                               |
-| ---- | ----------------------------------------------- | -------------------------------------------------- |
-| 28   | compaction.L<N>.AvgSec                          | L<N> 平均每次 Compact 耗时                         |
-| 29   | compaction.L<N>.CompCount                       | L<N> Compact 累计的次数                            |
-| 30   | compaction.L<N>.CompMergeCPU                    | L<N>                                               |
-| 31   | compaction.L<N>.CompSec                         | L<N> Compact 累计耗时，单位秒                      |
-| 32   | compaction.L<N>.CompactedFiles                  | L<N> 已完成 compact 的文件数                       |
-| 33   | compaction.L<N>.KeyDrop                         | L<N> compact 中删除的 key 数量                     |
-| 34   | compaction.L<N>.KeyIn                           | L<N>                                               |
-| 35   | compaction.L<N>.MovedGB                         | L<N>                                               |
-| 36   | compaction.L<N>.NumFiles                        | L<N>                                               |
-| 37   | compaction.L<N>.RblobGB                         | L<N>                                               |
-| 38   | compaction.L<N>.ReadGB                          | L<N>  读取的大小，单位 GB                          |
-| 39   | compaction.L<N>.ReadMBps                        | L<N>  的读取速率，单位 MBps                        |
-| 40   | compaction.L<N>.RnGB                            | L<N>  进行 compact 时，读当前层文件的大小，单位 GB |
-| 41   | compaction.L<N>.Rnp1GB                          | L<N> 进行 compact 时，读下一层文件的大小，单位 GB  |
-| 42   | compaction.L<N>.Score                           | L<N> 的分数，分数越高越优先 compact                |
-| 43   | compaction.L<N>.SizeBytes                       | L<N> SST 总大小，单位字节                          |
-| 44   | compaction.L<N>.WblobGB                         | L<N>                                               |
-| 45   | compaction.L<N>.WnewGB                          | L<N> Wnp1 - Rnp1                                   |
-| 46   | compaction.L<N>.WriteAmp                        | L<N>                                               |
-| 47   | compaction.L<N>.WriteGB                         | L<N>                                               |
-| 48   | compaction.L<N>.WriteMBps                       | L<N>                                               |
-| 49   | io_stalls.level0_numfiles                       | L0 的文件数                                        |
-| 50   | io_stalls.level0_numfiles_with_compaction       |                                                    |
-| 51   | io_stalls.level0_slowdown                       | level0_slowdown 耗时                               |
-| 52   | io_stalls.level0_slowdown_with_compaction       |                                                    |
-| 53   | io_stalls.memtable_compaction                   |                                                    |
-| 54   | io_stalls.memtable_slowdown                     |                                                    |
-| 55   | io_stalls.slowdown_for_pending_compaction_bytes |                                                    |
-| 56   | io_stalls.stop_for_pending_compaction_bytes     |                                                    |
-| 57   | io_stalls.total_slowdown                        |                                                    |
+| 序号 | 监控项                                          | 含义                                                |
+| ---- | ----------------------------------------------- | --------------------------------------------------- |
+| 28   | compaction.L\<N>.AvgSec                         | L\<N> 平均每次 Compact 耗时                         |
+| 29   | compaction.L\<N>.CompCount                      | L\<N> Compact 累计的次数                            |
+| 30   | compaction.L\<N>.CompMergeCPU                   | L\<N>                                               |
+| 31   | compaction.L\<N>.CompSec                        | L\<N> Compact 累计耗时，单位秒                      |
+| 32   | compaction.L\<N>.CompactedFiles                 | L\<N> 已完成 compact 的文件数                       |
+| 33   | compaction.L\<N>.KeyDrop                        | L\<N> compact 中删除的 key 数量                     |
+| 34   | compaction.L\<N>.KeyIn                          | L\<N>                                               |
+| 35   | compaction.L\<N>.MovedGB                        | L\<N>                                               |
+| 36   | compaction.L\<N>.NumFiles                       | L\<N>                                               |
+| 37   | compaction.L\<N>.RblobGB                        | L\<N>                                               |
+| 38   | compaction.L\<N>.ReadGB                         | L\<N>  读取的大小，单位 GB                          |
+| 39   | compaction.L\<N>.ReadMBps                       | L\<N>  的读取速率，单位 MBps                        |
+| 40   | compaction.L\<N>.RnGB                           | L\<N>  进行 compact 时，读当前层文件的大小，单位 GB |
+| 41   | compaction.L\<N>.Rnp1GB                         | L\<N> 进行 compact 时，读下一层文件的大小，单位 GB  |
+| 42   | compaction.L\<N>.Score                          | L\<N> 的分数，分数越高越优先 compact                |
+| 43   | compaction.L\<N>.SizeBytes                      | L\<N> SST 总大小，单位字节                          |
+| 44   | compaction.L\<N>.WblobGB                        | L\<N>                                               |
+| 45   | compaction.L\<N>.WnewGB                         | L\<N> Wnp1 - Rnp1                                   |
+| 46   | compaction.L\<N>.WriteAmp                       | L\<N>                                               |
+| 47   | compaction.L\<N>.WriteGB                        | L\<N>                                               |
+| 48   | compaction.L\<N>.WriteMBps                      | L\<N>                                               |
+| 49   | io_stalls.level0_numfiles                       | L0 的文件数                                         |
+| 50   | io_stalls.level0_numfiles_with_compaction       |                                                     |
+| 51   | io_stalls.level0_slowdown                       | level0_slowdown 耗时                                |
+| 52   | io_stalls.level0_slowdown_with_compaction       |                                                     |
+| 53   | io_stalls.memtable_compaction                   |                                                     |
+| 54   | io_stalls.memtable_slowdown                     |                                                     |
+| 55   | io_stalls.slowdown_for_pending_compaction_bytes |                                                     |
+| 56   | io_stalls.stop_for_pending_compaction_bytes     |                                                     |
+| 57   | io_stalls.total_slowdown                        |                                                     |
 
 
 
