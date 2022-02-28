@@ -240,58 +240,58 @@
 
 #### 2.1.1. compaction
 
-| 序号 | 监控项                                  | 含义 |
-| ---- | --------------------------------------- | ---- |
-| 65   | engine:compaction:outfile:sync:micros   |      |
-| 66   | engine:compaction:times:cpu_micros      |      |
-| 67   | engine:compaction:times:micros          |      |
-| 68   | engine:subcompaction:setup:times:micros |      |
-| 69   | engine:memtable:compaction:count        |      |
-| 70   | engine:db:flush:micros                  |      |
-| 71   | engine:dcompaction:input:raw:bytes      |      |
-| 72   | engine:dcompaction:input:zip:bytes      |      |
-| 73   | engine:dcompaction:output:file:raw:size |      |
-| 74   | engine:dcompaction:output:file:zip:size |      |
-| 75   | engine:lcompaction:input:raw:bytes      |      |
-| 76   | engine:lcompaction:input:zip:bytes      |      |
-| 77   | engine:lcompaction:output:file:raw:size |      |
-| 78   | engine:lcompaction:output:file:zip:size |      |
-| 79   | engine:numfiles:in:singlecompaction     |      |
-| 80   | engine:num:subcompactions:scheduled     |      |
+| 序号 | 监控项                                  | 含义                                       |
+| ---- | --------------------------------------- | ------------------------------------------ |
+| 65   | engine:compaction:outfile:sync:micros   | compact中outfile->Sync操作耗时统计         |
+| 66   | engine:compaction:times:cpu_micros      | compact操作消耗cpu时间统计，每个单核会相加 |
+| 67   | engine:compaction:times:micros          | compact操作耗时                            |
+| 68   | engine:subcompaction:setup:times:micros | GenSubcompactionBoundaries执行耗时         |
+| 69   | engine:memtable:compaction:count        |                                            |
+| 70   | engine:db:flush:micros                  |                                            |
+| 71   | engine:dcompaction:input:raw:bytes      |                                            |
+| 72   | engine:dcompaction:input:zip:bytes      |                                            |
+| 73   | engine:dcompaction:output:file:raw:size |                                            |
+| 74   | engine:dcompaction:output:file:zip:size |                                            |
+| 75   | engine:lcompaction:input:raw:bytes      |                                            |
+| 76   | engine:lcompaction:input:zip:bytes      |                                            |
+| 77   | engine:lcompaction:output:file:raw:size |                                            |
+| 78   | engine:lcompaction:output:file:zip:size |                                            |
+| 79   | engine:numfiles:in:singlecompaction     |                                            |
+| 80   | engine:num:subcompactions:scheduled     |                                            |
 
 
 
 #### 2.1.2. common
 
-| 序号 | 监控项                                      | 含义 |
-| ---- | ------------------------------------------- | ---- |
-| 81   | engine:bytes:per:read                       |      |
-| 82   | engine:bytes:per:write                      |      |
-| 83   | engine:bytes:per:multiget                   |      |
-| 84   | engine:cond:wait:nanos                      |      |
-| 85   | engine:hard:rate:limit:delay:count          |      |
-| 86   | engine:l0:slowdown:count                    |      |
-| 87   | engine:num:files:stall:count                |      |
-| 88   | engine:soft:rate:limit:delay:count          |      |
-| 89   | engine:db:get:micros                        |      |
-| 90   | engine:db:multiget:micros                   |      |
-| 91   | engine:db:seek:micros                       |      |
-| 92   | engine:db:write:micros                      |      |
-| 93   | engine:db:write:stall                       |      |
-| 94   | engine:error:handler:autoresume:retry:count |      |
-| 95   | engine:manifest:file:sync:micros            |      |
-| 96   | engine:memtab:construct:nanos               |      |
-| 97   | engine:memtab:write:kv:nanos                |      |
-| 98   | engine:mutex:wait:nanos                     |      |
-| 99   | engine:table:open:io:micros                 |      |
-| 100  | engine:table:sync:micros                    |      |
-| 101  | engine:wal:file:sync:micros                 |      |
-| 102  | engine:write:wal:nanos                      |      |
-| 103  | engine:num:sst:read:per:level               |      |
-| 104  | engine:number:per:multiget                  |      |
-| 105  | engine:sst:batch:size                       |      |
-| 106  | engine:sst:read:micros                      |      |
-| 107  | engine:switch:wal:nanos                     |      |
+| 序号 | 监控项                                      | 含义                                            |
+| ---- | ------------------------------------------- | ----------------------------------------------- |
+| 81   | engine:bytes:per:read                       | 每次读取操作阶段read和merge操作过的数据长度统计 |
+| 82   | engine:bytes:per:write                      | 每次写入操作数据长度统计                        |
+| 83   | engine:bytes:per:multiget                   | 每次multiget操作读取的value的长度的统计         |
+| 84   | engine:cond:wait:nanos                      | 条件变量等待耗时统计                            |
+| 85   | engine:hard:rate:limit:delay:count          |                                                 |
+| 86   | engine:l0:slowdown:count                    |                                                 |
+| 87   | engine:num:files:stall:count                |                                                 |
+| 88   | engine:soft:rate:limit:delay:count          |                                                 |
+| 89   | engine:db:get:micros                        | Get操作耗时                                     |
+| 90   | engine:db:multiget:micros                   | MultiGet操作耗时                                |
+| 91   | engine:db:seek:micros                       |                                                 |
+| 92   | engine:db:write:micros                      | db write操作耗时                                |
+| 93   | engine:db:write:stall                       | DBImpl::DelayWrite耗时统计                      |
+| 94   | engine:error:handler:autoresume:retry:count |                                                 |
+| 95   | engine:manifest:file:sync:micros            |                                                 |
+| 96   | engine:memtab:construct:nanos               | new MemTable耗时                                |
+| 97   | engine:memtab:write:kv:nanos                |                                                 |
+| 98   | engine:mutex:wait:nanos                     | 互斥锁等待耗时统计                              |
+| 99   | engine:table:open:io:micros                 |                                                 |
+| 100  | engine:table:sync:micros                    |                                                 |
+| 101  | engine:wal:file:sync:micros                 |                                                 |
+| 102  | engine:write:wal:nanos                      |                                                 |
+| 103  | engine:num:sst:read:per:level               |                                                 |
+| 104  | engine:number:per:multiget                  |                                                 |
+| 105  | engine:sst:batch:size                       |                                                 |
+| 106  | engine:sst:read:micros                      |                                                 |
+| 107  | engine:switch:wal:nanos                     |                                                 |
 
 ### 2.2. ticker
 
@@ -308,10 +308,10 @@
 | 114  | engine:l0:hit                                     |      |
 | 115  | engine:l1:hit                                     |      |
 | 116  | engine:l2andup:hit                                |      |
-| 117  | engine:compaction:key:drop:new                    |      |
-| 118  | engine:compaction:key:drop:obsolete               |      |
-| 119  | engine:compaction:key:drop:range_del              |      |
-| 120  | engine:compaction:key:drop:user                   |      |
+| 117  | engine:compaction: key:drop:new                   |      |
+| 118  | engine:compaction: key:drop:obsolete              |      |
+| 119  | engine:compaction: key:drop:range_del             |      |
+| 120  | engine:compaction: key:drop:user                  |      |
 | 121  | engine:compaction:range_del:drop:obsolete         |      |
 | 122  | engine:compaction:optimized:del:drop:obsolete     |      |
 | 123  | engine:compaction:cancelled                       |      |
@@ -399,128 +399,3 @@
 | 198  | compact write |      |
 | 199  | compact read  |      |
 | 200  | superversion  |      |
-
-## 3. todis
-
-### 3.1. lengh histogram
-
-| 序号 | 监控项    | 含义              |
-| ---- | --------- | ----------------- |
-| 201  | key add   | 增加的 key 数量   |
-| 202  | field add | 增加的 field 数量 |
-| 203  | value add | 增加的 value 数量 |
-| 204  | key del   | 减少的 key 数量   |
-| 205  | field del | 减少的 field 数量 |
-| 206  | value del | 减少的 value 数量 |
-
-### 3.2. time histogram
-
-| 序号 | 监控项           | 含义             |
-| ---- | ---------------- | ---------------- |
-| 207  | append           | 命令的执行时间   |
-| 208  | bitcount         | 同上，下面都一样 |
-| 209  | bitop            |                  |
-| 210  | bitpos           |                  |
-| 211  | command          |                  |
-| 212  | decr             |                  |
-| 213  | decrby           |                  |
-| 214  | del              |                  |
-| 215  | delvx            |                  |
-| 216  | exists           |                  |
-| 217  | expire           |                  |
-| 218  | expireat         |                  |
-| 219  | get              |                  |
-| 220  | getbit           |                  |
-| 221  | getrange         |                  |
-| 222  | getset           |                  |
-| 223  | hdel             |                  |
-| 224  | hexists          |                  |
-| 225  | hget             |                  |
-| 226  | hgetall          |                  |
-| 227  | hincrby          |                  |
-| 228  | hincrbyfloat     |                  |
-| 229  | hkeys            |                  |
-| 230  | hlen             |                  |
-| 231  | hmget            |                  |
-| 232  | hmset            |                  |
-| 233  | hscan            |                  |
-| 234  | hscanx           |                  |
-| 235  | hset             |                  |
-| 236  | hsetnx           |                  |
-| 237  | hstrlen          |                  |
-| 238  | hvals            |                  |
-| 239  | incr             |                  |
-| 240  | incrby           |                  |
-| 241  | incrbyfloat      |                  |
-| 242  | keys             |                  |
-| 243  | lindex           |                  |
-| 244  | linsert          |                  |
-| 245  | llen             |                  |
-| 246  | lpop             |                  |
-| 247  | lpush            |                  |
-| 248  | lpushx           |                  |
-| 249  | lrange           |                  |
-| 250  | lrem             |                  |
-| 251  | lset             |                  |
-| 252  | ltrim            |                  |
-| 253  | mget             |                  |
-| 254  | mset             |                  |
-| 255  | msetnx           |                  |
-| 256  | persist          |                  |
-| 257  | pexpire          |                  |
-| 258  | pexpireat        |                  |
-| 259  | pkhrscanrange    |                  |
-| 260  | pkhscanrange     |                  |
-| 261  | pkrscanrange     |                  |
-| 262  | pkscanrange      |                  |
-| 263  | pksetexat        |                  |
-| 264  | psetex           |                  |
-| 265  | pttl             |                  |
-| 266  | rpop             |                  |
-| 267  | rpoplpush        |                  |
-| 268  | rpush            |                  |
-| 269  | rpushx           |                  |
-| 270  | sadd             |                  |
-| 271  | scan             |                  |
-| 272  | scanx            |                  |
-| 273  | scard            |                  |
-| 274  | sdiff            |                  |
-| 275  | sdiffstore       |                  |
-| 276  | set              |                  |
-| 277  | setbit           |                  |
-| 278  | setex            |                  |
-| 279  | setnx            |                  |
-| 280  | setrange         |                  |
-| 281  | sinter           |                  |
-| 282  | sinterstore      |                  |
-| 283  | sismember        |                  |
-| 284  | smembers         |                  |
-| 285  | smove            |                  |
-| 286  | spop             |                  |
-| 287  | srandmember      |                  |
-| 288  | srem             |                  |
-| 289  | sscan            |                  |
-| 290  | strlen           |                  |
-| 291  | sunion           |                  |
-| 292  | sunionstore      |                  |
-| 293  | ttl              |                  |
-| 294  | type             |                  |
-| 295  | zadd             |                  |
-| 296  | zcard            |                  |
-| 297  | zcount           |                  |
-| 298  | zincrby          |                  |
-| 299  | zinterstore      |                  |
-| 300  | zlexcount        |                  |
-| 301  | zrangebyscore    |                  |
-| 302  | zrank            |                  |
-| 303  | zrem             |                  |
-| 304  | zremrangebylex   |                  |
-| 305  | zremrangebyrank  |                  |
-| 306  | zremrangebyscore |                  |
-| 307  | zrevrange        |                  |
-| 308  | zrevrangebylex   |                  |
-| 309  | zrevrangebyscore |                  |
-| 310  | zrevrank         |                  |
-| 311  | zscan            |                  |
-| 312  | zscore           |                  |
-| 313  | zunionstore      |                  |
