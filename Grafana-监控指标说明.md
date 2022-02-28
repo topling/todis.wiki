@@ -178,40 +178,41 @@
     </table>
 </figure>
 
+
 ### 1.2. cfstat
 
-| 序号 | 监控项                                          | 含义 |
-| ---- | ----------------------------------------------- | ---- |
-| 28   | compaction.L<N>.AvgSec                          |      |
-| 29   | compaction.L<N>.CompCount                       |      |
-| 30   | compaction.L<N>.CompMergeCPU                    |      |
-| 31   | compaction.L<N>.CompSec                         |      |
-| 32   | compaction.L<N>.CompactedFiles                  |      |
-| 33   | compaction.L<N>.KeyDrop                         |      |
-| 34   | compaction.L<N>.KeyIn                           |      |
-| 35   | compaction.L<N>.MovedGB                         |      |
-| 36   | compaction.L<N>.NumFiles                        |      |
-| 37   | compaction.L<N>.RblobGB                         |      |
-| 38   | compaction.L<N>.ReadGB                          |      |
-| 39   | compaction.L<N>.ReadMBps                        |      |
-| 40   | compaction.L<N>.RnGB                            |      |
-| 41   | compaction.L<N>.Rnp1GB                          |      |
-| 42   | compaction.L<N>.Score                           |      |
-| 43   | compaction.L<N>.SizeBytes                       |      |
-| 44   | compaction.L<N>.WblobGB                         |      |
-| 45   | compaction.L<N>.WnewGB                          |      |
-| 46   | compaction.L<N>.WriteAmp                        |      |
-| 47   | compaction.L<N>.WriteGB                         |      |
-| 48   | compaction.L<N>.WriteMBps                       |      |
-| 49   | io_stalls.level0_numfiles                       |      |
-| 50   | io_stalls.level0_numfiles_with_compaction       |      |
-| 51   | io_stalls.level0_slowdown                       |      |
-| 52   | io_stalls.level0_slowdown_with_compaction       |      |
-| 53   | io_stalls.memtable_compaction                   |      |
-| 54   | io_stalls.memtable_slowdown                     |      |
-| 55   | io_stalls.slowdown_for_pending_compaction_bytes |      |
-| 56   | io_stalls.stop_for_pending_compaction_bytes     |      |
-| 57   | io_stalls.total_slowdown                        |      |
+| 序号 | 监控项                                          | 含义                                               |
+| ---- | ----------------------------------------------- | -------------------------------------------------- |
+| 28   | compaction.L<N>.AvgSec                          | L<N> 平均每次 Compact 耗时                         |
+| 29   | compaction.L<N>.CompCount                       | L<N> Compact 累计的次数                            |
+| 30   | compaction.L<N>.CompMergeCPU                    | L<N>                                               |
+| 31   | compaction.L<N>.CompSec                         | L<N> Compact 累计耗时，单位秒                      |
+| 32   | compaction.L<N>.CompactedFiles                  | L<N> 已完成 compact 的文件数                       |
+| 33   | compaction.L<N>.KeyDrop                         | L<N> compact 中删除的 key 数量                     |
+| 34   | compaction.L<N>.KeyIn                           | L<N>                                               |
+| 35   | compaction.L<N>.MovedGB                         | L<N>                                               |
+| 36   | compaction.L<N>.NumFiles                        | L<N>                                               |
+| 37   | compaction.L<N>.RblobGB                         | L<N>                                               |
+| 38   | compaction.L<N>.ReadGB                          | L<N>  读取的大小，单位 GB                          |
+| 39   | compaction.L<N>.ReadMBps                        | L<N>  的读取速率，单位 MBps                        |
+| 40   | compaction.L<N>.RnGB                            | L<N>  进行 compact 时，读当前层文件的大小，单位 GB |
+| 41   | compaction.L<N>.Rnp1GB                          | L<N> 进行 compact 时，读下一层文件的大小，单位 GB  |
+| 42   | compaction.L<N>.Score                           | L<N> 的分数，分数越高越优先 compact                |
+| 43   | compaction.L<N>.SizeBytes                       | L<N> SST 总大小，单位字节                          |
+| 44   | compaction.L<N>.WblobGB                         | L<N>                                               |
+| 45   | compaction.L<N>.WnewGB                          | L<N> Wnp1 - Rnp1                                   |
+| 46   | compaction.L<N>.WriteAmp                        | L<N>                                               |
+| 47   | compaction.L<N>.WriteGB                         | L<N>                                               |
+| 48   | compaction.L<N>.WriteMBps                       | L<N>                                               |
+| 49   | io_stalls.level0_numfiles                       | L0 的文件数                                        |
+| 50   | io_stalls.level0_numfiles_with_compaction       |                                                    |
+| 51   | io_stalls.level0_slowdown                       | level0_slowdown 耗时                               |
+| 52   | io_stalls.level0_slowdown_with_compaction       |                                                    |
+| 53   | io_stalls.memtable_compaction                   |                                                    |
+| 54   | io_stalls.memtable_slowdown                     |                                                    |
+| 55   | io_stalls.slowdown_for_pending_compaction_bytes |                                                    |
+| 56   | io_stalls.stop_for_pending_compaction_bytes     |                                                    |
+| 57   | io_stalls.total_slowdown                        |                                                    |
 
 
 
@@ -403,125 +404,123 @@
 
 ### 3.1. lengh histogram
 
-| 序号 | 监控项    | 含义 |
-| ---- | --------- | ---- |
-| 201  | key add   |      |
-| 202  | field add |      |
-| 203  | value add |      |
-| 204  | key del   |      |
-| 205  | field del |      |
-| 206  | value del |      |
+| 序号 | 监控项    | 含义              |
+| ---- | --------- | ----------------- |
+| 201  | key add   | 增加的 key 数量   |
+| 202  | field add | 增加的 field 数量 |
+| 203  | value add | 增加的 value 数量 |
+| 204  | key del   | 减少的 key 数量   |
+| 205  | field del | 减少的 field 数量 |
+| 206  | value del | 减少的 value 数量 |
 
 ### 3.2. time histogram
 
-| 序号 | 监控项           | 含义 |
-| ---- | ---------------- | ---- |
-| 207  | append           |      |
-| 208  | bitcount         |      |
-| 209  | bitop            |      |
-| 210  | bitpos           |      |
-| 211  | command          |      |
-| 212  | decr             |      |
-| 213  | decrby           |      |
-| 214  | del              |      |
-| 215  | delvx            |      |
-| 216  | exists           |      |
-| 217  | expire           |      |
-| 218  | expireat         |      |
-| 219  | get              |      |
-| 220  | getbit           |      |
-| 221  | getrange         |      |
-| 222  | getset           |      |
-| 223  | hdel             |      |
-| 224  | hexists          |      |
-| 225  | hget             |      |
-| 226  | hgetall          |      |
-| 227  | hincrby          |      |
-| 228  | hincrbyfloat     |      |
-| 229  | hkeys            |      |
-| 230  | hlen             |      |
-| 231  | hmget            |      |
-| 232  | hmset            |      |
-| 233  | hscan            |      |
-| 234  | hscanx           |      |
-| 235  | hset             |      |
-| 236  | hsetnx           |      |
-| 237  | hstrlen          |      |
-| 238  | hvals            |      |
-| 239  | incr             |      |
-| 240  | incrby           |      |
-| 241  | incrbyfloat      |      |
-| 242  | keys             |      |
-| 243  | lindex           |      |
-| 244  | linsert          |      |
-| 245  | llen             |      |
-| 246  | lpop             |      |
-| 247  | lpush            |      |
-| 248  | lpushx           |      |
-| 249  | lrange           |      |
-| 250  | lrem             |      |
-| 251  | lset             |      |
-| 252  | ltrim            |      |
-| 253  | mget             |      |
-| 254  | mset             |      |
-| 255  | msetnx           |      |
-| 256  | persist          |      |
-| 257  | pexpire          |      |
-| 258  | pexpireat        |      |
-| 259  | pkhrscanrange    |      |
-| 260  | pkhscanrange     |      |
-| 261  | pkrscanrange     |      |
-| 262  | pkscanrange      |      |
-| 263  | pksetexat        |      |
-| 264  | psetex           |      |
-| 265  | pttl             |      |
-| 266  | rpop             |      |
-| 267  | rpoplpush        |      |
-| 268  | rpush            |      |
-| 269  | rpushx           |      |
-| 270  | sadd             |      |
-| 271  | scan             |      |
-| 272  | scanx            |      |
-| 273  | scard            |      |
-| 274  | sdiff            |      |
-| 275  | sdiffstore       |      |
-| 276  | set              |      |
-| 277  | setbit           |      |
-| 278  | setex            |      |
-| 279  | setnx            |      |
-| 280  | setrange         |      |
-| 281  | sinter           |      |
-| 282  | sinterstore      |      |
-| 283  | sismember        |      |
-| 284  | smembers         |      |
-| 285  | smove            |      |
-| 286  | spop             |      |
-| 287  | srandmember      |      |
-| 288  | srem             |      |
-| 289  | sscan            |      |
-| 290  | strlen           |      |
-| 291  | sunion           |      |
-| 292  | sunionstore      |      |
-| 293  | ttl              |      |
-| 294  | type             |      |
-| 295  | zadd             |      |
-| 296  | zcard            |      |
-| 297  | zcount           |      |
-| 298  | zincrby          |      |
-| 299  | zinterstore      |      |
-| 300  | zlexcount        |      |
-| 301  | zrangebyscore    |      |
-| 302  | zrank            |      |
-| 303  | zrem             |      |
-| 304  | zremrangebylex   |      |
-| 305  | zremrangebyrank  |      |
-| 306  | zremrangebyscore |      |
-| 307  | zrevrange        |      |
-| 308  | zrevrangebylex   |      |
-| 309  | zrevrangebyscore |      |
-| 310  | zrevrank         |      |
-| 311  | zscan            |      |
-| 312  | zscore           |      |
-| 313  | zunionstore      |      |
-
-
+| 序号 | 监控项           | 含义             |
+| ---- | ---------------- | ---------------- |
+| 207  | append           | 命令的执行时间   |
+| 208  | bitcount         | 同上，下面都一样 |
+| 209  | bitop            |                  |
+| 210  | bitpos           |                  |
+| 211  | command          |                  |
+| 212  | decr             |                  |
+| 213  | decrby           |                  |
+| 214  | del              |                  |
+| 215  | delvx            |                  |
+| 216  | exists           |                  |
+| 217  | expire           |                  |
+| 218  | expireat         |                  |
+| 219  | get              |                  |
+| 220  | getbit           |                  |
+| 221  | getrange         |                  |
+| 222  | getset           |                  |
+| 223  | hdel             |                  |
+| 224  | hexists          |                  |
+| 225  | hget             |                  |
+| 226  | hgetall          |                  |
+| 227  | hincrby          |                  |
+| 228  | hincrbyfloat     |                  |
+| 229  | hkeys            |                  |
+| 230  | hlen             |                  |
+| 231  | hmget            |                  |
+| 232  | hmset            |                  |
+| 233  | hscan            |                  |
+| 234  | hscanx           |                  |
+| 235  | hset             |                  |
+| 236  | hsetnx           |                  |
+| 237  | hstrlen          |                  |
+| 238  | hvals            |                  |
+| 239  | incr             |                  |
+| 240  | incrby           |                  |
+| 241  | incrbyfloat      |                  |
+| 242  | keys             |                  |
+| 243  | lindex           |                  |
+| 244  | linsert          |                  |
+| 245  | llen             |                  |
+| 246  | lpop             |                  |
+| 247  | lpush            |                  |
+| 248  | lpushx           |                  |
+| 249  | lrange           |                  |
+| 250  | lrem             |                  |
+| 251  | lset             |                  |
+| 252  | ltrim            |                  |
+| 253  | mget             |                  |
+| 254  | mset             |                  |
+| 255  | msetnx           |                  |
+| 256  | persist          |                  |
+| 257  | pexpire          |                  |
+| 258  | pexpireat        |                  |
+| 259  | pkhrscanrange    |                  |
+| 260  | pkhscanrange     |                  |
+| 261  | pkrscanrange     |                  |
+| 262  | pkscanrange      |                  |
+| 263  | pksetexat        |                  |
+| 264  | psetex           |                  |
+| 265  | pttl             |                  |
+| 266  | rpop             |                  |
+| 267  | rpoplpush        |                  |
+| 268  | rpush            |                  |
+| 269  | rpushx           |                  |
+| 270  | sadd             |                  |
+| 271  | scan             |                  |
+| 272  | scanx            |                  |
+| 273  | scard            |                  |
+| 274  | sdiff            |                  |
+| 275  | sdiffstore       |                  |
+| 276  | set              |                  |
+| 277  | setbit           |                  |
+| 278  | setex            |                  |
+| 279  | setnx            |                  |
+| 280  | setrange         |                  |
+| 281  | sinter           |                  |
+| 282  | sinterstore      |                  |
+| 283  | sismember        |                  |
+| 284  | smembers         |                  |
+| 285  | smove            |                  |
+| 286  | spop             |                  |
+| 287  | srandmember      |                  |
+| 288  | srem             |                  |
+| 289  | sscan            |                  |
+| 290  | strlen           |                  |
+| 291  | sunion           |                  |
+| 292  | sunionstore      |                  |
+| 293  | ttl              |                  |
+| 294  | type             |                  |
+| 295  | zadd             |                  |
+| 296  | zcard            |                  |
+| 297  | zcount           |                  |
+| 298  | zincrby          |                  |
+| 299  | zinterstore      |                  |
+| 300  | zlexcount        |                  |
+| 301  | zrangebyscore    |                  |
+| 302  | zrank            |                  |
+| 303  | zrem             |                  |
+| 304  | zremrangebylex   |                  |
+| 305  | zremrangebyrank  |                  |
+| 306  | zremrangebyscore |                  |
+| 307  | zrevrange        |                  |
+| 308  | zrevrangebylex   |                  |
+| 309  | zrevrangebyscore |                  |
+| 310  | zrevrank         |                  |
+| 311  | zscan            |                  |
+| 312  | zscore           |                  |
+| 313  | zunionstore      |                  |
