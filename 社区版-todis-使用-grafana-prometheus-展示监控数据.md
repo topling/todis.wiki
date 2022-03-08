@@ -1,4 +1,5 @@
-# 1、安装 grafana
+# 1、安装 grafana prometheus
+参考文档：https://github.com/topling/todis-grafana-install-shell/blob/main/README.md
 ### 下载
 ```
 git clone https://github.com/topling/todis-grafana-install-shell.git
