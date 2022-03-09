@@ -1,3 +1,6 @@
+- **请勿在已有 grafana 和 prometheus 服务的主机上执行脚本。**
+- 操作系统支持centos 8 和阿里云 ecs 系统，其他系统未测试。
+
 # 1、安装 grafana prometheus
 参考文档：https://github.com/topling/todis-grafana-install-shell/blob/main/README.md
 ### 下载
