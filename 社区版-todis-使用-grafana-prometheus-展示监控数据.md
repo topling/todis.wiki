@@ -13,6 +13,17 @@ tar xf download.tar.gz
 ### 修改配置文件 `config.sh`
 这里 server_config 没有注释表示使用 server_config 中的配置内容。
 ```
+function server_config() {
+    #server config
+    todis_host=localhost
+    todis_port=8000
+    prometheus_port=9090
+    prometheus_listen_port=9090
+    prometheus_host=localhost
+    grafana_host=localhost
+    grafana_port=3000
+}
+
 server_config
 #local_config
 #grafana_install_config
@@ -53,7 +64,7 @@ cp sideplugin/rockside/sample-conf/lcompact_community.yaml .
 ```
 
 ### 修改配置
-- 端口：注意需要和 grafana 中 todis 端口对应
+- 端口：注意需要和 grafana 中 todis_port 端口对应
 - db 目录：存储数据的目录，注意空间大小
 
 lcompact_community.yaml中
