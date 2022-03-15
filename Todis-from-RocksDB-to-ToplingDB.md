@@ -18,5 +18,9 @@ Todis fork 自 pika, pika 底层存储使用的是 RocksDB，所以，Todis 开�
 # 使用 ToplingDB 性能组件
 [更快的 MemTab](https://github.com/topling/rockside/wiki/ToplingCSPPMemTab), [更快的 SST](https://github.com/topling/rockside/wiki/ToplingFastTable), [压缩的 SST](https://github.com/topling/rockside/wiki/ToplingZipTable) 都只能支持 BytewiseComparator，更准确地讲，在这些组件中，Key 的序是确定的，Bytewise 的序，与 BytewiseComparator 确定的序相同。这又是为什么呢？因为这些组件底层的公共基类/接口是 [BaseDFA](https://github.com/topling/topling-zip/blob/main/src/terark/fsa/fsa.hpp#L199)，按 DFS 遍历 DFA，输出的 Key 集合是 Bytewise 序。
 
+而在 pika 中，有两个自定义的 Comparator：[ListsDataKeyComparator](https://github.com/Qihoo360/blackwidow/blob/master/src/custom_comparator.h#L14) 和 [ZSetsScoreKeyComparator](https://github.com/Qihoo360/blackwidow/blob/master/src/redis_zsets.cc#L20)
+
+解决办法就是对 Key 进行编码，让编码后按 Bytewise 序，等效于自定义的 Comparator 确定的序，关于该问题，更详细的内容，可以参考[我多年前写的文档](https://github.com/topling/PureOld-TerarkDB/wiki/Key-Comparator)。
+
 # 使用 ToplingDB [分布式 Compact](https://github.com/topling/rockside/wiki/Distributed-Compaction)
 # 人性化：增加监控指标，Todis 组件可视化
