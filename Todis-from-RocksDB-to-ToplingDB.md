@@ -16,7 +16,7 @@ Todis fork 自 pika, pika 底层存储使用的是 RocksDB，所以，Todis 开�
 然而，这一用，就用出问题了，起初自然而然地以为是我们自己的问题，但是怎么整都整不对，最终发现，这是 [Secondary Instance 的 Bug](https://github.com/facebook/rocksdb/issues/8467)，开源的优点就是，大家一起用，一起测，一起找 bug，一起修 bug，自己能修，就修了提 Pull Request，修不了，就提交给社区，这个 Bug 我们确实修不了，所以就[提交给了社区](https://github.com/facebook/rocksdb/issues/8467)，然后(两个多月后)社区就[修复了](https://github.com/facebook/rocksdb/pull/8653)(合并到主干是更久以后的事情了)。
 
 # 使用 ToplingDB 性能组件
-[更快的 MemTab](https://github.com/topling/rockside/wiki/ToplingCSPPMemTab), [更快的 SST](https://github.com/topling/rockside/wiki/ToplingFastTable), [压缩的 SST](https://github.com/topling/rockside/wiki/ToplingZipTable) 都只能支持 BytewiseComparator，更准确地讲，在这些组件中，Key 的序是确定的，Bytewise 的序，与 BytewiseComparator 确定的序相同。这又是为什么呢？因为这些组件底层的公共基类/接口是 [BaseDFA](https://github.com/topling/topling-zip/blob/main/src/terark/fsa/fsa.hpp#L199)。
+[更快的 MemTab](https://github.com/topling/rockside/wiki/ToplingCSPPMemTab), [更快的 SST](https://github.com/topling/rockside/wiki/ToplingFastTable), [压缩的 SST](https://github.com/topling/rockside/wiki/ToplingZipTable) 都只能支持 BytewiseComparator，更准确地讲，在这些组件中，Key 的序是确定的，Bytewise 的序，与 BytewiseComparator 确定的序相同。这又是为什么呢？因为这些组件底层的公共基类/接口是 [BaseDFA](https://github.com/topling/topling-zip/blob/main/src/terark/fsa/fsa.hpp#L199)，按 DFS 遍历 DFA，输出的 Key 集合是 Bytewise 序。
 
 # 使用 ToplingDB [分布式 Compact](https://github.com/topling/rockside/wiki/Distributed-Compaction)
 # 人性化：增加监控指标，Todis 组件可视化
