@@ -1,1 +1,1 @@
-参考：[toplingdb 使用 grafana prometheus 展示监控数据](https://github.com/topling/toplingdb/wiki/toplingdb-%E4%BD%BF%E7%94%A8-grafana-prometheus-%E5%B1%95%E7%A4%BA%E7%9B%91%E6%8E%A7%E6%95%B0%E6%8D%AE)
+参考：[grafana展示toplingdb运行指标 shell安装](https://github.com/topling/rockside/wiki/grafana%E5%B1%95%E7%A4%BAtoplingdb%E8%BF%90%E8%A1%8C%E6%8C%87%E6%A0%87-shell%E5%AE%89%E8%A3%85)
