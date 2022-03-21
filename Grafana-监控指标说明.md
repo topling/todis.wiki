@@ -178,7 +178,6 @@
     </table>
 </figure>
 
-
 ### 1.2. cfstat
 
 | 序号 | 监控项                                          | 含义                                                |
@@ -240,162 +239,163 @@
 
 #### 2.1.1. compaction
 
-| 序号 | 监控项                                  | 含义                                       |
-| ---- | --------------------------------------- | ------------------------------------------ |
-| 65   | engine:compaction:outfile:sync:micros   | compact中outfile->Sync操作耗时统计         |
-| 66   | engine:compaction:times:cpu_micros      | compact操作消耗cpu时间统计，每个单核会相加 |
-| 67   | engine:compaction:times:micros          | compact操作耗时                            |
-| 68   | engine:subcompaction:setup:times:micros | GenSubcompactionBoundaries执行耗时         |
-| 69   | engine:memtable:compaction:count        |                                            |
-| 70   | engine:db:flush:micros                  |                                            |
-| 71   | engine:dcompaction:input:raw:bytes      |                                            |
-| 72   | engine:dcompaction:input:zip:bytes      |                                            |
-| 73   | engine:dcompaction:output:file:raw:size |                                            |
-| 74   | engine:dcompaction:output:file:zip:size |                                            |
-| 75   | engine:lcompaction:input:raw:bytes      |                                            |
-| 76   | engine:lcompaction:input:zip:bytes      |                                            |
-| 77   | engine:lcompaction:output:file:raw:size |                                            |
-| 78   | engine:lcompaction:output:file:zip:size |                                            |
-| 79   | engine:numfiles:in:singlecompaction     |                                            |
-| 80   | engine:num:subcompactions:scheduled     |                                            |
+| 序号 | 监控项                                  | 含义                                                |
+| ---- | --------------------------------------- | --------------------------------------------------- |
+| 65   | engine:compaction:outfile:sync:micros   | compact中outfile->Sync操作耗时统计                  |
+| 66   | engine:compaction:times:cpu_micros      | compact操作消耗cpu时间统计，每个单核会相加          |
+| 67   | engine:compaction:times:micros          | compact操作耗时                                     |
+| 68   | engine:subcompaction:setup:times:micros | GenSubcompactionBoundaries执行耗时                  |
+| 69   | engine:memtable:compaction:count        | 未发现调用                                          |
+| 70   | engine:db:flush:micros                  | flush 操作持续的时间，单位 μs                       |
+| 71   | engine:dcompaction:input:raw:bytes      | dcompaction 中输入的 kv 原始数据大小                |
+| 72   | engine:dcompaction:input:zip:bytes      | dcompaction 中输入的磁盘上的数据大小                |
+| 73   | engine:dcompaction:output:file:raw:size | dcompaction 中每个文件的原始 kv 数据大小            |
+| 74   | engine:dcompaction:output:file:zip:size | dcompaction 中每个文件在磁盘上的大小                |
+| 75   | engine:lcompaction:input:raw:bytes      | lcompaction 中输入的 kv 原始数据大小                |
+| 76   | engine:lcompaction:input:zip:bytes      | lcompaction 中输入的磁盘上的数据大小                |
+| 77   | engine:lcompaction:output:file:raw:size | lcompaction 中每个文件的原始 kv 数据大小            |
+| 78   | engine:lcompaction:output:file:zip:size | lcompaction 中每个文件在磁盘上的大小                |
+| 79   | engine:numfiles:in:singlecompaction     | 单个 compaction 的输入文件数量                      |
+| 80   | engine:num:subcompactions:scheduled     | 已经设定好边界的、准备压缩的 sub-compactions 的数量 |
 
 
 
 #### 2.1.2. common
 
-| 序号 | 监控项                                      | 含义                                            |
-| ---- | ------------------------------------------- | ----------------------------------------------- |
-| 81   | engine:bytes:per:read                       | 每次读取操作阶段read和merge操作过的数据长度统计 |
-| 82   | engine:bytes:per:write                      | 每次写入操作数据长度统计                        |
-| 83   | engine:bytes:per:multiget                   | 每次multiget操作读取的value的长度的统计         |
-| 84   | engine:cond:wait:nanos                      | 条件变量等待耗时统计                            |
-| 85   | engine:hard:rate:limit:delay:count          |                                                 |
-| 86   | engine:l0:slowdown:count                    |                                                 |
-| 87   | engine:num:files:stall:count                |                                                 |
-| 88   | engine:soft:rate:limit:delay:count          |                                                 |
-| 89   | engine:db:get:micros                        | Get操作耗时                                     |
-| 90   | engine:db:multiget:micros                   | MultiGet操作耗时                                |
-| 91   | engine:db:seek:micros                       |                                                 |
-| 92   | engine:db:write:micros                      | db write操作耗时                                |
-| 93   | engine:db:write:stall                       | DBImpl::DelayWrite耗时统计                      |
-| 94   | engine:error:handler:autoresume:retry:count |                                                 |
-| 95   | engine:manifest:file:sync:micros            |                                                 |
-| 96   | engine:memtab:construct:nanos               | new MemTable耗时                                |
-| 97   | engine:memtab:write:kv:nanos                |                                                 |
-| 98   | engine:mutex:wait:nanos                     | 互斥锁等待耗时统计                              |
-| 99   | engine:table:open:io:micros                 |                                                 |
-| 100  | engine:table:sync:micros                    |                                                 |
-| 101  | engine:wal:file:sync:micros                 |                                                 |
-| 102  | engine:write:wal:nanos                      |                                                 |
-| 103  | engine:num:sst:read:per:level               |                                                 |
-| 104  | engine:number:per:multiget                  |                                                 |
-| 105  | engine:sst:batch:size                       |                                                 |
-| 106  | engine:sst:read:micros                      |                                                 |
-| 107  | engine:switch:wal:nanos                     |                                                 |
+| 序号 | 监控项                                      | 含义                                                         |
+| ---- | ------------------------------------------- | ------------------------------------------------------------ |
+| 81   | engine:bytes:per:read                       | Get() 方法读到的 value 的大小                                |
+| 82   | engine:bytes:per:write                      | Write() 方法写入的 value 的大小                              |
+| 83   | engine:bytes:per:multiget                   | MultiGet() 方法读到的所有 value 的总大小                     |
+| 84   | engine:cond:wait:nanos                      | 等待 db 的 condition 的时间，单位 ns                         |
+| 85   | engine:hard:rate:limit:delay:count          | 未发现调用                                                   |
+| 86   | engine:l0:slowdown:count                    | 未发现调用                                                   |
+| 87   | engine:num:files:stall:count                | 未发现调用                                                   |
+| 88   | engine:soft:rate:limit:delay:count          | 未发现调用                                                   |
+| 89   | engine:db:get:micros                        | Get() 方法的耗时，单位 μs                                    |
+| 90   | engine:db:multiget:micros                   | MultiGet() 方法的耗时，单位 μs                               |
+| 91   | engine:db:seek:micros                       | DBIter 类（Iterator 类的派生类）的 Seek() 方法的耗时，单位 μs |
+| 92   | engine:db:write:micros                      | Write() 方法的耗时，单位 μs                                  |
+| 93   | engine:db:write:stall                       | 延迟写方法 DelayWrite() 的耗时，包含延迟时间，单位 μs        |
+| 94   | engine:error:handler:autoresume:retry:count | 可恢复的后台 IO 错误的自动恢复尝试次数                       |
+| 95   | engine:manifest:file:sync:micros            | manifest 文件 sync 的时间，单位 μs                           |
+| 96   | engine:memtab:construct:nanos               | 构建一个新的 memtable 的时间，单位 ns                        |
+| 97   | engine:memtab:write:kv:nanos                | 在 memetable 写入 kv 的时间，单位 ns                         |
+| 98   | engine:mutex:wait:nanos                     | 等待 db 的 mutex 的时间，单位 ns                             |
+| 99   | engine:table:open:io:micros                 | 构建 table reader 时，打开 table 过程中 io 的时间，单位 μs   |
+| 100  | engine:table:sync:micros                    | table 的 sync 时间，单位 μs                                  |
+| 101  | engine:wal:file:sync:micros                 | wal 的 sync 时间，单位 μs                                    |
+| 102  | engine:write:wal:nanos                      | 写 wal 的时间，单位 ns                                       |
+| 103  | engine:num:sst:read:per:level               | MultiGet() 在每个 level 读取的 sst 文件数                    |
+| 104  | engine:number:per:multiget                  |                                                              |
+| 105  | engine:sst:batch:size                       | MultiGet() 中在单个 sst 文件中查找的 key 的数量，包含了有墓碑的 key 等 |
+| 106  | engine:sst:read:micros                      | Get() 或 MultiGet() 读 sst 的时间，不包含 Get() 延迟读的延迟时间，单位 μs |
+| 107  | engine:switch:wal:nanos                     |                                                              |
 
 ### 2.2. ticker
 
 #### 2.2.1. simple
 
-| 序号 | 监控项                                            | 含义 |
-| ---- | ------------------------------------------------- | ---- |
-| 108  | engine:bloom:filter:useful                        |      |
-| 109  | engine:bloom:filter:full:positive                 |      |
-| 110  | engine:bloom:filter:full:true:positive            |      |
-| 111  | engine:bloom:filter:micros                        |      |
-| 112  | engine:memtable:hit                               |      |
-| 113  | engine:memtable:miss                              |      |
-| 114  | engine:l0:hit                                     |      |
-| 115  | engine:l1:hit                                     |      |
-| 116  | engine:l2andup:hit                                |      |
-| 117  | engine:compaction: key:drop:new                   |      |
-| 118  | engine:compaction: key:drop:obsolete              |      |
-| 119  | engine:compaction: key:drop:range_del             |      |
-| 120  | engine:compaction: key:drop:user                  |      |
-| 121  | engine:compaction:range_del:drop:obsolete         |      |
-| 122  | engine:compaction:optimized:del:drop:obsolete     |      |
-| 123  | engine:compaction:cancelled                       |      |
-| 124  | engine:number:keys:written                        |      |
-| 125  | engine:number:keys:read                           |      |
-| 126  | engine:number:keys:updated                        |      |
-| 127  | engine:bytes:read                                 |      |
-| 128  | engine:number:db:seek                             |      |
-| 129  | engine:number:db:next                             |      |
-| 130  | engine:number:db:prev                             |      |
-| 131  | engine:number:db:seek:found                       |      |
-| 132  | engine:number:db:next:found                       |      |
-| 133  | engine:number:db:prev:found                       |      |
-| 134  | engine:db:iter:bytes:read                         |      |
-| 135  | engine:no:file:closes                             |      |
-| 136  | engine:no:file:opens                              |      |
-| 137  | engine:no:file:errors                             |      |
-| 138  | engine:l0:slowdown:micros                         |      |
-| 139  | engine:memtable:compaction:micros                 |      |
-| 140  | engine:l0:num:files:stall:micros                  |      |
-| 141  | engine:stall:micros                               |      |
-| 142  | engine:db:cond:wait:nanos                         |      |
-| 143  | engine:db:mutex:wait:nanos                        |      |
-| 144  | engine:rate:limit:delay:millis                    |      |
-| 145  | engine:num:iterators                              |      |
-| 146  | engine:number:multiget:get                        |      |
-| 147  | engine:number:multiget:keys:read                  |      |
-| 148  | engine:number:multiget:bytes:read                 |      |
-| 149  | engine:number:deletes:filtered                    |      |
-| 150  | engine:number:merge:failures                      |      |
-| 151  | engine:bloom:filter:prefix:checked                |      |
-| 152  | engine:bloom:filter:prefix:useful                 |      |
-| 153  | engine:number:reseeks:iteration                   |      |
-| 154  | engine:getupdatessince:calls                      |      |
-| 155  | engine:wal:synced                                 |      |
-| 156  | engine:write:timeout                              |      |
-| 157  | engine:compact:read:marked:bytes                  |      |
-| 158  | engine:compact:read:periodic:bytes                |      |
-| 159  | engine:compact:read:ttl:bytes                     |      |
-| 160  | engine:compact:write:marked:bytes                 |      |
-| 161  | engine:compact:write:periodic:bytes               |      |
-| 162  | engine:compact:write:ttl:bytes                    |      |
-| 163  | engine:number:direct:load:table:properties        |      |
-| 164  | engine:merge:operation:time:nanos                 |      |
-| 165  | engine:filter:operation:time:nanos                |      |
-| 166  | engine:read:amp:estimate:useful:bytes             |      |
-| 167  | engine:read:amp:total:read:bytes                  |      |
-| 168  | engine:number:rate_limiter:drains                 |      |
-| 169  | engine:number:iter:skip                           |      |
-| 170  | engine:number:multiget:keys:found                 |      |
-| 171  | engine:num:iterator:created                       |      |
-| 172  | engine:num:iterator:deleted                       |      |
-| 173  | engine:files:marked:trash                         |      |
-| 174  | engine:files:deleted:immediately                  |      |
-| 175  | engine:error:handler:bg:errro:count               |      |
-| 176  | engine:error:handler:bg:io:errro:count            |      |
-| 177  | engine:error:handler:bg:retryable:io:errro:count  |      |
-| 178  | engine:error:handler:autoresume:count             |      |
-| 179  | engine:error:handler:autoresume:retry:total:count |      |
-| 180  | engine:error:handler:autoresume:success:count     |      |
-| 181  | engine:bytes:written                              |      |
-| 182  | engine:wal:bytes                                  |      |
-| 183  | engine:flush:write:bytes                          |      |
-| 184  | engine:write:self                                 |      |
-| 185  | engine:write:other                                |      |
-| 186  | engine:write:wal                                  |      |
-| 187  | engine:compact:read:bytes                         |      |
-| 188  | engine:compact:write:bytes                        |      |
-| 189  | engine:lcompact:write:bytes:raw                   |      |
-| 190  | engine:dcompact:write:bytes:raw                   |      |
-| 191  | engine:remote:compact:read:bytes                  |      |
-| 192  | engine:remote:compact:write:bytes                 |      |
-| 193  | engine:superversion_acquires                      |      |
-| 194  | engine:superversion_cleanups                      |      |
-| 195  | engine:superversion_releases                      |      |
+| 序号 | 监控项                                            | 含义                                                         |
+| ---- | ------------------------------------------------- | ------------------------------------------------------------ |
+| 108  | engine:bloom:filter:useful                        | 在 block_based_table 中读取时，使用 bloom filter 过滤掉的 key 数目 |
+| 109  | engine:bloom:filter:full:positive                 | 在 block_based_table 中读取时，使用 bloom filter 过滤后留下的 key 数目 |
+| 110  | engine:bloom:filter:full:true:positive            | 在 block_based_table 中读取时，使用 bloom filter 过滤后留下的 ，并且真实存在的 key 数目 |
+| 111  | engine:bloom:filter:micros                        | 未发现调用                                                   |
+| 112  | engine:memtable:hit                               | Get() 或 MultiGet() 在 memtable 中找到 key 的次数            |
+| 113  | engine:memtable:miss                              | Get() 或 MultiGet() 在 memtable 中未找到 key 的次数          |
+| 114  | engine:l0:hit                                     | Get() 或 MultiGet() 在 L0 找到 key 的次数                    |
+| 115  | engine:l1:hit                                     | Get() 或 MultiGet() 在 L1 找到 key 的次数                    |
+| 116  | engine:l2andup:hit                                | Get() 或 MultiGet() 在 L2 及以上 找到 key 的次数             |
+| 117  | engine:compaction: key:drop:new                   | compaction 中用被更新的值覆盖原来值的旧 key 的数量           |
+| 118  | engine:compaction: key:drop:obsolete              | compaction 中的废弃的 key 的数量                             |
+| 119  | engine:compaction: key:drop:range_del             | compaction 中由范围墓碑覆盖的 key 的数量                     |
+| 120  | engine:compaction: key:drop:user                  | compaction 中由用户 compaction 方法删除的 key 的数量         |
+| 121  | engine:compaction:range_del:drop:obsolete         | compaction 中范围删除的 key 数量                             |
+| 122  | engine:compaction:optimized:del:drop:obsolete     | 由于文件间隙优化，在底层之前删除过时的内容的数量。           |
+| 123  | engine:compaction:cancelled                       | 因为没有足够的空间而取消的 compaction 次数                   |
+| 124  | engine:number:keys:written                        | 通过 Put() 和 Write() 调用写入数据库的 key 数量              |
+| 125  | engine:number:keys:read                           | Get() 的 key 的数量                                          |
+| 126  | engine:number:keys:updated                        | 原地更新了 value 的 key 的数量（如果启用了原地更新）         |
+| 127  | engine:bytes:read                                 | DB::Get() 读取的未压缩字节数，可以来自 memtables、cache 或 table文件 |
+| 128  | engine:number:db:seek                             | DBIter::Seek() 的调用次数                                    |
+| 129  | engine:number:db:next                             | DBIter::Next() 的调用次数                                    |
+| 130  | engine:number:db:prev                             | DBIter::Prev() 的调用次数                                    |
+| 131  | engine:number:db:seek:found                       | 返回了数据的 DBIter::Seek() 的调用次数                       |
+| 132  | engine:number:db:next:found                       | 返回了数据的 DBIter::Next() 的调用次数                       |
+| 133  | engine:number:db:prev:found                       | 返回了数据的 DBIter::Prev() 的调用次数                       |
+| 134  | engine:db:iter:bytes:read                         | 通过 Iterator 读到的未压缩的字节数，key 和 value 都算        |
+| 135  | engine:no:file:closes                             | 未发现调用                                                   |
+| 136  | engine:no:file:opens                              | 构建 table reader 和 bolb file reader 时，打开的文件数       |
+| 137  | engine:no:file:errors                             | 构建 table reader 和 bolb file reader 时，打开失败的文件数   |
+| 138  | engine:l0:slowdown:micros                         | 已弃用                                                       |
+| 139  | engine:memtable:compaction:micros                 | 已弃用                                                       |
+| 140  | engine:l0:num:files:stall:micros                  | 已弃用                                                       |
+| 141  | engine:stall:micros                               | 延迟写的延迟时间。                                           |
+| 142  | engine:db:cond:wait:nanos                         | 等待 db 的 condition 的时间，单位纳秒                        |
+| 143  | engine:db:mutex:wait:nanos                        | 等待 db 的 mutex 的时间，单位纳秒                            |
+| 144  | engine:rate:limit:delay:millis                    | 未发现调用                                                   |
+| 145  | engine:num:iterators                              | 已弃用                                                       |
+| 146  | engine:number:multiget:get                        | DB::MultiGet() 调用的次数                                    |
+| 147  | engine:number:multiget:keys:read                  | DB::MultiGet() 读取的 key 数量                               |
+| 148  | engine:number:multiget:bytes:read                 | DB::MultiGet() 读取的字节数                                  |
+| 149  | engine:number:deletes:filtered                    | 未发现调用                                                   |
+| 150  | engine:number:merge:failures                      | 失败的 Merge 操作数量                                        |
+| 151  | engine:bloom:filter:prefix:checked                | 在文件上创建迭代器之前检查 bloom 的次数                      |
+| 152  | engine:bloom:filter:prefix:useful                 | 在文件上创建迭代器之前检查 bloom 中，避免了创建迭代器的次数。 |
+| 153  | engine:number:reseeks:iteration                   | 在一次迭代中，为了跳过大量具有相同 userkey 的 key，我们必须 reseek 的次数。 |
+| 154  | engine:getupdatessince:calls                      | GetUpdatesSince() 的调用次数，用于跟踪事务日志迭代器刷新。   |
+| 155  | engine:wal:synced                                 | 完成 wal 文件 sycn 的次数                                    |
+| 156  | engine:write:timeout                              | 未发现调用                                                   |
+| 157  | engine:compact:read:marked:bytes                  | compact 由 DB::SuggestCompactRange() 标记要 compact 的文件时读的字节数 |
+| 158  | engine:compact:read:periodic:bytes                | compact 过旧的 sst 文件时读的字节数                          |
+| 159  | engine:compact:read:ttl:bytes                     | 基于 TTL 的 compaction 读的字节数                            |
+| 160  | engine:compact:write:marked:bytes                 | compact 由 DB::SuggestCompactRange() 标记要 compact 的文件时写的字节数 |
+| 161  | engine:compact:write:periodic:bytes               | compact 过旧的 sst 文件时写的字节数                          |
+| 162  | engine:compact:write:ttl:bytes                    | 基于 TTL 的 compaction 写的字节数                            |
+| 163  | engine:number:direct:load:table:properties        | 不用创建 table reader，直接就能从文件加载获得的 table 属性数量 |
+| 164  | engine:merge:operation:time:nanos                 | Merge 操作的总耗时，单位 ns                                  |
+| 165  | engine:filter:operation:time:nanos                | compaction 中 filter 操作的总耗时，单位 ns                   |
+| 166  | engine:read:amp:estimate:useful:bytes             | 写放大实际用到的字节数                                       |
+| 167  | engine:read:amp:total:read:bytes                  | 写放大全部读取的字节数                                       |
+| 168  | engine:number:rate_limiter:drains                 | 速率限制器的字节被完全消耗的重新填充间隔数。                 |
+| 169  | engine:number:iter:skip                           | DBIter::Next() 跳过的 key 的数量                             |
+| 170  | engine:number:multiget:keys:found                 | MultiGet() 实际找到的 key 的数量                             |
+| 171  | engine:num:iterator:created                       | 已创建的 iterator 数量                                       |
+| 172  | engine:num:iterator:deleted                       | 已删除的 iterator 数量                                       |
+| 173  | engine:files:marked:trash                         | 被 sst 文件 manager 标记为垃圾的文件数                       |
+| 174  | engine:files:deleted:immediately                  | 被 sst 文件 manager 通过 DeleteScheduler 立即删除的文件数    |
+| 175  | engine:error:handler:bg:errro:count               | bg error handler 的数量                                      |
+| 176  | engine:error:handler:bg:io:errro:count            | bg io error handler 的数量                                   |
+| 177  | engine:error:handler:bg:retryable:io:errro:count  | bg retryable io error handler 的数量                         |
+| 178  | engine:error:handler:autoresume:count             | ErrorHandler 自动恢复 bg error 的次数                        |
+| 179  | engine:error:handler:autoresume:retry:total:count | ErrorHandler 自动恢复中重试的次数                            |
+| 180  | engine:error:handler:autoresume:success:count     | ErrorHandler 自动恢复成功的次数                              |
+| 181  | engine:bytes:written                              | DB::Put()、DB::Delete()、DB::Merge()、DB::Write() 发出的未压缩字节数。 |
+| 182  | engine:wal:bytes                                  | 已写入 wal 的字节数                                          |
+| 183  | engine:flush:write:bytes                          | flush 期间写入的字节数                                       |
+| 184  | engine:write:self                                 | 通过请求线程处理完成的写操作数量。                           |
+| 185  | engine:write:other                                | 通过写入队列头部的线程处理完成的写操作数量                   |
+| 186  | engine:write:wal                                  | 请求 WAL 的 Write 调用数                                     |
+| 187  | engine:compact:read:bytes                         | compaction 期间读取的字节数                                  |
+| 188  | engine:compact:write:bytes                        | compaction 期间写入的字节数                                  |
+| 189  | engine:lcompact:write:bytes:raw                   | lcompact 中原始数据的大小，包括 key 和 value                 |
+| 190  | engine:dcompact:write:bytes:raw                   | dcompact 中原始数据的大小，包括 key 和 value                 |
+| 191  | engine:remote:compact:read:bytes                  | remote compaction 期间读取的字节数                           |
+| 192  | engine:remote:compact:write:bytes                 | remote compaction 期间写入的字节数                           |
+| 193  | engine:superversion_acquires                      | 获得的 superversion 数量                                     |
+| 194  | engine:superversion_cleanups                      | 删除的 superversion 数量                                     |
+| 195  | engine:superversion_releases                      | 释放的 superversion 数量                                     |
 
 #### 2.2.2. aggregate
 
 
 
-| 序号 | 监控项        | 含义 |
-| ---- | ------------- | ---- |
-| 196  | write bytes   |      |
-| 197  | write batch   |      |
-| 198  | compact write |      |
-| 199  | compact read  |      |
-| 200  | superversion  |      |
+| 序号 | 监控项        | 含义                                                         |
+| ---- | ------------- | ------------------------------------------------------------ |
+| 196  | write bytes   | rocksdb.bytes.written rocksdb.wal.bytes rocksdb.flush.write.bytes 的相关速率，具体看图表 label。 |
+| 197  | write batch   | rocksdb.write.self rocksdb.write.other rocksdb.write.wal 的相关速率，具体看图表 label。 |
+| 198  | compact write | rocksdb.compact.write.bytes rocksdb.lcompact.write.bytes.raw rocksdb.remote.compact.write.bytes rocksdb.dcompact.write.bytes.raw 的相关速率，具体看图表 label。 |
+| 199  | compact read  | rocksdb.compact.read.bytes rocksdb.remote.compact.read.bytes 的相关速率，具体看图表 label。 |
+| 200  | superversion  | rocksdb.number.superversion_acquires rocksdb.number.superversion_releases rocksdb.number.superversion_cleanups 的相关速率，具体看图表 label。 |
+
