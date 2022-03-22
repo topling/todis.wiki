@@ -50,7 +50,7 @@
 属性: rocksdb.size-all-mem-tables">
                 <td>7</td>
                 <td>engine:size_all_mem_tables</td>
-                <td>&nbsp;</td>
+                <td>所有 memtable 的总大小（字节），包含活跃的 memtable、未 flush 的不可变 memtable 和 pinned 的不可变的 memtable</td>
             </tr>
             <tr title="源码: DB::Properties::kNumEntriesActiveMemTable
 属性: rocksdb.num-entries-active-mem-table">
@@ -92,7 +92,7 @@
 属性: rocksdb.estimate-live-data-size">
                 <td>14</td>
                 <td>engine:estimate_live_data_size</td>
-                <td>&nbsp;</td>
+                <td>返回以字节为单位的活动数据量的估计值。对于BlobDB，它还在 version 的 blob 文件中包含活动字节的确切值。</td>
             </tr>
             <tr title="源码: DB::Properties::kEstimatePendingCompactionBytes
 属性: rocksdb.estimate-pending-compaction-bytes">
@@ -178,40 +178,41 @@
     </table>
 </figure>
 
+
 ### 1.2. cfstat
 
-| 序号 | 监控项                                          | 含义                                                |
-| ---- | ----------------------------------------------- | --------------------------------------------------- |
-| 28   | compaction.L\<N>.AvgSec                         | L\<N> 平均每次 Compact 耗时                         |
-| 29   | compaction.L\<N>.CompCount                      | L\<N> Compact 累计的次数                            |
-| 30   | compaction.L\<N>.CompMergeCPU                   | L\<N>                                               |
-| 31   | compaction.L\<N>.CompSec                        | L\<N> Compact 累计耗时，单位秒                      |
-| 32   | compaction.L\<N>.CompactedFiles                 | L\<N> 已完成 compact 的文件数                       |
-| 33   | compaction.L\<N>.KeyDrop                        | L\<N> compact 中删除的 key 数量                     |
-| 34   | compaction.L\<N>.KeyIn                          | L\<N>                                               |
-| 35   | compaction.L\<N>.MovedGB                        | L\<N>                                               |
-| 36   | compaction.L\<N>.NumFiles                       | L\<N>                                               |
-| 37   | compaction.L\<N>.RblobGB                        | L\<N>                                               |
-| 38   | compaction.L\<N>.ReadGB                         | L\<N>  读取的大小，单位 GB                          |
-| 39   | compaction.L\<N>.ReadMBps                       | L\<N>  的读取速率，单位 MBps                        |
-| 40   | compaction.L\<N>.RnGB                           | L\<N>  进行 compact 时，读当前层文件的大小，单位 GB |
-| 41   | compaction.L\<N>.Rnp1GB                         | L\<N> 进行 compact 时，读下一层文件的大小，单位 GB  |
-| 42   | compaction.L\<N>.Score                          | L\<N> 的分数，分数越高越优先 compact                |
-| 43   | compaction.L\<N>.SizeBytes                      | L\<N> SST 总大小，单位字节                          |
-| 44   | compaction.L\<N>.WblobGB                        | L\<N>                                               |
-| 45   | compaction.L\<N>.WnewGB                         | L\<N> Wnp1 - Rnp1                                   |
-| 46   | compaction.L\<N>.WriteAmp                       | L\<N>                                               |
-| 47   | compaction.L\<N>.WriteGB                        | L\<N>                                               |
-| 48   | compaction.L\<N>.WriteMBps                      | L\<N>                                               |
-| 49   | io_stalls.level0_numfiles                       | L0 的文件数                                         |
-| 50   | io_stalls.level0_numfiles_with_compaction       |                                                     |
-| 51   | io_stalls.level0_slowdown                       | level0_slowdown 耗时                                |
-| 52   | io_stalls.level0_slowdown_with_compaction       |                                                     |
-| 53   | io_stalls.memtable_compaction                   |                                                     |
-| 54   | io_stalls.memtable_slowdown                     |                                                     |
-| 55   | io_stalls.slowdown_for_pending_compaction_bytes |                                                     |
-| 56   | io_stalls.stop_for_pending_compaction_bytes     |                                                     |
-| 57   | io_stalls.total_slowdown                        |                                                     |
+| 序号 | 监控项                                          | 含义                                                         |
+| ---- | ----------------------------------------------- | ------------------------------------------------------------ |
+| 28   | compaction.L\<N>.AvgSec                         | L\<N> 平均每次 Compact 耗时                                  |
+| 29   | compaction.L\<N>.CompCount                      | L\<N> Compact 累计的次数                                     |
+| 30   | compaction.L\<N>.CompMergeCPU                   | L\<N> compaction 中占用的 CPU 时间，单位秒                   |
+| 31   | compaction.L\<N>.CompSec                        | L\<N> Compact 累计耗时，单位秒                               |
+| 32   | compaction.L\<N>.CompactedFiles                 | L\<N> 已完成 compact 的文件数                                |
+| 33   | compaction.L\<N>.KeyDrop                        | L\<N> compact 中删除的 key 数量                              |
+| 34   | compaction.L\<N>.KeyIn                          | L\<N> compaction 过程中比较的记录数量                        |
+| 35   | compaction.L\<N>.MovedGB                        | L\<N> compaction 过程中，移动到 level n+1 的字节数。         |
+| 36   | compaction.L\<N>.NumFiles                       | L\<N> 的全部的 sst 文件数                                    |
+| 37   | compaction.L\<N>.RblobGB                        | L\<N> compaction 从 blob 文件中读取的数据大小，单位 GB。     |
+| 38   | compaction.L\<N>.ReadGB                         | L\<N>  读取的大小，单位 GB                                   |
+| 39   | compaction.L\<N>.ReadMBps                       | L\<N>  的读取速率，单位 MBps                                 |
+| 40   | compaction.L\<N>.RnGB                           | L\<N>  进行 compact 时，读当前层文件的大小，单位 GB          |
+| 41   | compaction.L\<N>.Rnp1GB                         | L\<N> 进行 compact 时，读下一层文件的大小，单位 GB           |
+| 42   | compaction.L\<N>.Score                          | L\<N> 的分数，分数越高越优先 compact                         |
+| 43   | compaction.L\<N>.SizeBytes                      | L\<N> SST 总大小，单位字节                                   |
+| 44   | compaction.L\<N>.WblobGB                        | L\<N> compaction 期间写入 blob 文件的大小，单位 GB。         |
+| 45   | compaction.L\<N>.WnewGB                         | L\<N> Wnp1 - Rnp1                                            |
+| 46   | compaction.L\<N>.WriteAmp                       | （写入 level<N+1>的总字节）/（从 level\<N> 读取的总字节）    |
+| 47   | compaction.L\<N>.WriteGB                        | L\<N>  compaction 期间写入表文件的大小，单位 GB。            |
+| 48   | compaction.L\<N>.WriteMBps                      | compaction 中的数据写入速率                                  |
+| 49   | io_stalls.level0_numfiles                       | 由于 `level0_stop_writes_trigger` 导致的 io stop 次数        |
+| 50   | io_stalls.level0_numfiles_with_compaction       | 由于 `level0_stop_writes_trigger` 导致的 compaction 中的 io stop 次数 |
+| 51   | io_stalls.level0_slowdown                       | 由于 `level0_slowdown_writes_trigger` 导致的 io stall 次数   |
+| 52   | io_stalls.level0_slowdown_with_compaction       | 由于 `level0_slowdown_writes_trigger` 导致的 compaction 中的 io stall 次数 |
+| 53   | io_stalls.memtable_compaction                   | 由于所有的 memtable 都满了，flush 进程没跟上导致的 io stop 次数。 |
+| 54   | io_stalls.memtable_slowdown                     | 由于所有的 memtable 都满了，flush 进程没跟上导致的 io stall 次数。 |
+| 55   | io_stalls.slowdown_for_pending_compaction_bytes | compaction 中填充字节时 slowdown 的次数                      |
+| 56   | io_stalls.stop_for_pending_compaction_bytes     | compaction 中填充字节时 stop 的次数                          |
+| 57   | io_stalls.total_slowdown                        | 发生 slowdown 的总次数                                       |
 
 
 
@@ -287,10 +288,10 @@
 | 101  | engine:wal:file:sync:micros                 | wal 的 sync 时间，单位 μs                                    |
 | 102  | engine:write:wal:nanos                      | 写 wal 的时间，单位 ns                                       |
 | 103  | engine:num:sst:read:per:level               | MultiGet() 在每个 level 读取的 sst 文件数                    |
-| 104  | engine:number:per:multiget                  |                                                              |
+| 104  | engine:number:per:multiget                  | 每次 MultiGet() 读取的 key 数量                              |
 | 105  | engine:sst:batch:size                       | MultiGet() 中在单个 sst 文件中查找的 key 的数量，包含了有墓碑的 key 等 |
 | 106  | engine:sst:read:micros                      | Get() 或 MultiGet() 读 sst 的时间，不包含 Get() 延迟读的延迟时间，单位 μs |
-| 107  | engine:switch:wal:nanos                     |                                                              |
+| 107  | engine:switch:wal:nanos                     | 切换 wal 文件的时间，单位 ns                                 |
 
 ### 2.2. ticker
 
