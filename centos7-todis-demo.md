@@ -1,36 +1,28 @@
-## 前提条件，硬件需求
-- 两台主机
-- 操作系统 centos7
+## 1、前提条件
+### 1.1、硬件需求
+- 主机 1 （用作 todis 服务，系统 CentOS 7）
+- 主机 2 （用作 dcompact 服务，系统 CentOS 7）
 
 
-## 1、下载安装（两台主机都需要执行）
+### 1.2、下载安装 todis 软件包和依赖（两台主机都需要）
 下载
 ```
 wget https://todis-tar-and-tools.oss-cn-qingdao.aliyuncs.com/todis-centos7.tar.gz
 
-tar xf todis-centos7.tar.gz -C /
+sudo tar xf todis-centos7.tar.gz -C /
 ```
 安装依赖
 
 **zstd 必须安装，否则运行中间可能出错**
 ```
-yum install -y gflags glog libaio zstd
+sudo yum install -y gflags glog libaio zstd
 ```
 
-## 2、启动 todis
+## 2、主机 1: 启动 todis
 #### 2.1 修改配置
-- todis_instance_01 是 todis 实例的名字，分布式计算节点使用，需要具有唯一性。
-- todis_instance_ip 是 todis 实例 ip 地址，用于分布式计算节点挂载 nfs。
-- todis_dcompact_ip 是使用的分布式计算节点 ip 地址。
 
-操作参考：sed 或 vim 选择一种方式修改即可
+需要修改 `/todis/conf/side-plugin.json` 中的以下内容:
 ```
-命令行操作修改
-sed -e "s/todis_instance_01/todis_instance_01/g" -i /todis/conf/side-plugin.json
-sed -e "s/todis_instance_ip/10.0.14.203/g" -i /todis/conf/side-plugin.json
-sed -e "s/todis_dcompact_ip/10.0.14.202/g" -i /todis/conf/side-plugin.json
-
-vim 修改文件内容：
 vim /todis/conf/side-plugin.json
     "instance_name": "todis_instance_01",
     ...
@@ -40,6 +32,19 @@ vim /todis/conf/side-plugin.json
           {
             "url": "http://todis_dcompact_ip:8000/dcompact",
 ```
+- todis_instance_01 替换成 todis 实例的名字，由分布式计算节点使用，需要具有唯一性。
+- todis_instance_ip 替换成 todis 实例 ip 地址 (即主机 1 的私有 ip)，用于分布式计算节点挂载 nfs。
+- todis_dcompact_ip 替换成分布式计算节点 ip 地址 (即主机 2 的私有 ip)。
+
+可直接在上述 vim 界面中修改，或者通过以下 sed 命令完成修改 (将 todis_instance_01、192.168.1.2、192.168.1.3 改为你实际的名字和 ip 地址)
+
+sed 命令实现修改:
+```
+sed -e "s/todis_instance_01/todis_instance_01/g" -i /todis/conf/side-plugin.json
+sed -e "s/todis_instance_ip/192.168.1.2/g" -i /todis/conf/side-plugin.json
+sed -e "s/todis_dcompact_ip/192.168.1.3/g" -i /todis/conf/side-plugin.json
+```
+
 
 #### 2.2 安装 nfs
 todis 使用分布式 compact，需要配置 nfs 服务
@@ -48,7 +53,7 @@ todis 使用分布式 compact，需要配置 nfs 服务
 sudo yum install epel-release -y 
 sudo yum install libaio libcurl nfs-utils -y
 
-echo "/todis/data *(rw,async,no_root_squash,fsid=1,insecure)" >> /etc/exports
+sudo bash -c "echo '/todis/data *(rw,async,no_root_squash,fsid=1,insecure)' >> /etc/exports"
 # 增加服务器线程数
 sudo sed -i  's/#\[nfsd\]/\[nfsd\]/g' /etc/nfs.conf
 sudo sed -i  's/# threads=8/threads=64/g' /etc/nfs.conf
@@ -57,14 +62,14 @@ sudo systemctl enable --now nfs-server
 
 #### 2.3 启动服务
 ```
-sh /todis/todis.sh
+sudo sh /todis/todis.sh
 ```
 
 
-## 3、启动 dcompact
+## 3、主机 2: 启动 dcompact
 输出错误信息 log 为：/todis/stdlog/stderr. 方便调试可以注释掉脚本输出重定向
 ```
-sh /todis/dcompact.sh
+sudo sh /todis/dcompact.sh
 ```
 
 # 附件说明
