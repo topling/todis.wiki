@@ -14,6 +14,7 @@ dest：  导入数据的 todis 所在主机
 ## 1、下载 pika_port
 ```
 wget https://todis-tar-and-tools.oss-cn-qingdao.aliyuncs.com/tools/pika_port
+chmod +x pika_port
 ```
 
 ## 2、pika-port 导入数据用法
