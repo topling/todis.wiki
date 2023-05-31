@@ -11,7 +11,7 @@ tar xf todis-centos7.tar.gz -C /
 ```
 安装依赖
 ```
-yum install -y gflags glog libaio
+yum install -y gflags glog libaio zstd
 ```
 
 ## 2、启动 todis
