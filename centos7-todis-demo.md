@@ -10,7 +10,7 @@ tar xf todis-centos7.tar.gz -C /
 yum install -y gflags glog libaio
 ```
 
-## 2、启动pika
+## 2、启动 pika
 #### 2.1 修改配置
 - pika_instance_01 是pika 实例的名字，分布式计算节点使用，需要具有唯一性。
 - pika_instance_ip 是 pika 实例 ip 地址，用于分布式计算节点挂载 nfs。
@@ -32,8 +32,8 @@ vim /pika/conf/side-plugin.json
             "url": "http://pika_dcompact_ip:8000/dcompact",
 ```
 
-#### 2.2 安装nfs
-pika 使用分布式 compact，需要配置nfs服务
+#### 2.2 安装 nfs
+pika 使用分布式 compact，需要配置 nfs 服务
 当前配置默认是 pika 所在主机提供该服务
 ```
 sudo yum install epel-release -y 
@@ -52,7 +52,7 @@ sh /pika/pika.sh
 ```
 
 
-## 3、启动dcompact
+## 3、启动 dcompact
 输出错误信息 log 为：/pika/stdlog/stderr. 方便调试可以注释掉脚本输出重定向
 ```
 sh /pika/dcompact.sh
@@ -61,7 +61,7 @@ sh /pika/dcompact.sh
 # 附件说明
 #### pika 相关目录
 ```
-/pika pika安装目录
+/pika pika 安装目录
 /pika/data  pika 数据
 /pika/conf  pika 配置文件
 /pika/infolog pika 不同数据类型运行 log
