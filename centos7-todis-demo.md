@@ -12,7 +12,7 @@ tar xf todis-centos7.tar.gz -C /
 yum install -y gflags glog libaio
 ```
 
-## 2、启动 pika
+## 2、启动 todis
 #### 2.1 修改配置
 - pika_instance_01 是pika 实例的名字，分布式计算节点使用，需要具有唯一性。
 - pika_instance_ip 是 pika 实例 ip 地址，用于分布式计算节点挂载 nfs。
@@ -20,9 +20,9 @@ yum install -y gflags glog libaio
 
 操作参考：
 ```
-sed -e "s/pika_instance_01/pika_instance_01/g" -i /pika/conf/side-plugin.json
-sed -e "s/pika_instance_ip/10.0.14.203/g" -i /pika/conf/side-plugin.json
-sed -e "s/pika_dcompact_ip/10.0.14.202/g" -i /pika/conf/side-plugin.json
+sed -e "s/pika_instance_01/pika_instance_01/g" -i /todis/conf/side-plugin.json
+sed -e "s/pika_instance_ip/10.0.14.203/g" -i /todis/conf/side-plugin.json
+sed -e "s/pika_dcompact_ip/10.0.14.202/g" -i /todis/conf/side-plugin.json
 
 vim /pika/conf/side-plugin.json
     "instance_name": "pika_instance_1",
@@ -50,23 +50,23 @@ sudo systemctl enable --now nfs-server
 
 #### 2.3 启动服务
 ```
-sh /pika/pika.sh
+sh /todis/pika.sh
 ```
 
 
 ## 3、启动 dcompact
 输出错误信息 log 为：/pika/stdlog/stderr. 方便调试可以注释掉脚本输出重定向
 ```
-sh /pika/dcompact.sh
+sh /todis/dcompact.sh
 ```
 
 # 附件说明
-#### pika 相关目录
+#### todis 相关目录
 ```
-/pika pika 安装目录
-/pika/data  pika 数据
-/pika/conf  pika 配置文件
-/pika/infolog pika 不同数据类型运行 log
-/pika/lib   pika 运行依赖库
-/pika/web   pika 运行状态网页默认首页文件目录
+/todis todis 安装目录
+/todis/data  pika 数据
+/todis/conf  pika 配置文件
+/todis/infolog pika 不同数据类型运行 log
+/todis/lib   pika 运行依赖库
+/todis/web   pika 运行状态网页默认首页文件目录
 ```
