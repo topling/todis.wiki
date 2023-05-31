@@ -3,7 +3,7 @@
 **需要两台主机：**
 todis 和 dcompact 分别部署在不同主机上
 
-## 1、下载安装
+## 1、下载安装（两台主机都需要执行）
 下载
 ```
 wget https://todis-tar-and-tools.oss-cn-qingdao.aliyuncs.com/todis-centos7.tar.gz
