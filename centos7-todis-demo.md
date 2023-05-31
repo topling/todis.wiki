@@ -28,6 +28,7 @@ sed -e "s/todis_instance_01/todis_instance_01/g" -i /todis/conf/side-plugin.json
 sed -e "s/todis_instance_ip/10.0.14.203/g" -i /todis/conf/side-plugin.json
 sed -e "s/todis_dcompact_ip/10.0.14.202/g" -i /todis/conf/side-plugin.json
 
+文件内容：
 vim /pika/conf/side-plugin.json
     "instance_name": "todis_instance_01",
     ...
