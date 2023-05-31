@@ -13,7 +13,7 @@ dest：  导入数据的 todis 所在主机
 
 ## 1、下载 pika_port 安装依赖
 ```
-yum install glog -y
+yum install glog rsync -y
 
 wget https://todis-tar-and-tools.oss-cn-qingdao.aliyuncs.com/tools/pika_port
 chmod +x pika_port
