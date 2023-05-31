@@ -22,13 +22,14 @@ yum install -y gflags glog libaio zstd
 - todis_instance_ip 是 todis 实例 ip 地址，用于分布式计算节点挂载 nfs。
 - todis_dcompact_ip 是使用的分布式计算节点 ip 地址。
 
-操作参考：
+操作参考：sed 或 vim 选择一种方式修改即可
 ```
+命令行操作修改
 sed -e "s/todis_instance_01/todis_instance_01/g" -i /todis/conf/side-plugin.json
 sed -e "s/todis_instance_ip/10.0.14.203/g" -i /todis/conf/side-plugin.json
 sed -e "s/todis_dcompact_ip/10.0.14.202/g" -i /todis/conf/side-plugin.json
 
-文件内容：
+vim修改文件内容：
 vim /pika/conf/side-plugin.json
     "instance_name": "todis_instance_01",
     ...
