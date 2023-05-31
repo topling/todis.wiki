@@ -29,9 +29,9 @@ sed -e "s/todis_instance_ip/10.0.14.203/g" -i /todis/conf/side-plugin.json
 sed -e "s/todis_dcompact_ip/10.0.14.202/g" -i /todis/conf/side-plugin.json
 
 vim /pika/conf/side-plugin.json
-    "instance_name": "todis_instance_1",
+    "instance_name": "todis_instance_01",
     ...
-    "nfs_mnt_src": "todis_instance_1_ip:/pika/data",
+    "nfs_mnt_src": "todis_instance_ip:/pika/data",
     ...
     "http_workers": [
           {
