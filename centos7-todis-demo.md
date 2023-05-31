@@ -1,4 +1,4 @@
-**文档对应linux系统为centos7**
+**文档对应 linux 系统为 centos7**
 
 **共有两台主机：todis 所在主机、分布式计算节点 dcompact 所在主机**
 
