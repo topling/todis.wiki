@@ -50,6 +50,7 @@ sh source_to_redis.sh
 ```
 
 #### 导入 source 到 dest
+source_to_todis.sh 和 source_to_redis.sh 都有删除当前目录下文件夹操作，不要同时执行或者放入不同位置
 ```
 [root@todis-client ~]# cat source_to_todis.sh 
 #!/bin/bash
