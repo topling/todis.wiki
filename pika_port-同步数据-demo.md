@@ -28,12 +28,12 @@ redis-server --protected-mode no
 [root@todis-client ~]# cat source_to_redis.sh
 #!/bin/bash
 
-pika_port_bin=/test-log/pika-test-tools/pika_port_3/pika_port
+pika_port_bin=/root/pika_port
 pika_port_ip=10.0.14.195
 pika_port_port=9223
 source_ip=10.0.14.192
 source_port=6379
-source_pass=5a7a417f57f24492a9b1773353d34284
+source_pass=password
 dest_ip=10.0.14.195
 dest_port=6379
 
@@ -51,12 +51,12 @@ sh source_to_redis.sh
 [root@todis-client ~]# cat source_to_todis.sh 
 #!/bin/bash
 
-pika_port_bin=/test-log/pika-test-tools/pika_port_3/pika_port
+pika_port_bin=/root/pika_port
 pika_port_ip=10.0.14.195
 pika_port_port=9223
 source_ip=10.0.14.192
 source_port=6379
-source_pass=5a7a417f57f24492a9b1773353d34284
+source_pass=password
 dest_ip=10.0.14.194
 dest_port=6379
 
