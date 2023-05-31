@@ -10,6 +10,7 @@ wget https://todis-tar-and-tools.oss-cn-qingdao.aliyuncs.com/todis-centos7.tar.g
 tar xf todis-centos7.tar.gz -C /
 ```
 安装依赖
+**zstd 必须安装，否则运行中间可能出错**
 ```
 yum install -y gflags glog libaio zstd
 ```
