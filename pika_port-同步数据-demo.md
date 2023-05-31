@@ -33,7 +33,7 @@ pika_port_ip=10.0.14.195
 pika_port_port=9223
 source_ip=10.0.14.192
 source_port=6379
-source_pass=password
+source_pass=source-password
 dest_ip=10.0.14.195
 dest_port=6379
 
@@ -56,7 +56,7 @@ pika_port_ip=10.0.14.195
 pika_port_port=9223
 source_ip=10.0.14.192
 source_port=6379
-source_pass=password
+source_pass=source-password
 dest_ip=10.0.14.194
 dest_port=6379
 
@@ -90,7 +90,7 @@ redis_ip=localhost
 redis_port=6379
 todis_ip=10.0.14.194
 todis_port=6379
-todis_pass=55adac731c0f4e07b2eca65735dc2577
+todis_pass=todis-password
 
 /root/redis-full-check/redis-full-check.linux -s ${redis_ip}:${redis_port} -t ${todis_ip}:${todis_port} -a ${todis_pass} -m 1 --batchcount=8 --parallel=1
 ```
