@@ -30,11 +30,36 @@ I0531 18:13:45.426977 10317 pika_port.cc:212] Start Sync...
 I0531 18:13:45.427027 10317 master_conn.cc:258] BinlogReceiverThread AccessHandle succeeded, My server id: 2, Master auth server id: 2
 ```
 
+pika_port 参数
 ```
-sh source_to_redis.sh
+# /root/pika_port -h
+Usage: 
+        Pika_port_3 reads data from pika 3.0 and send to redis or pika
+        -h     -- show this help
+        -t     -- local host ip(OPTIONAL default: 127.0.0.1)
+        -p     -- local port(OPTIONAL)
+        -i     -- master ip(OPTIONAL default: 127.0.0.1)
+        -o     -- master port(REQUIRED)
+        -m     -- forward ip(OPTIONAL default: 127.0.0.1)
+        -n     -- forward port(REQUIRED)
+        -x     -- forward thread num(OPTIONAL default: 1)
+        -y     -- forward password(OPTIONAL)
+        -z     -- max timeout duration for waiting pika master bgsave data (OPTIONAL default 1800s)
+        -f     -- binlog filenum(OPTIONAL default: local offset)
+        -s     -- binlog offset(OPTIONAL default: local offset)
+        -w     -- password for master(OPTIONAL)
+        -r     -- rsync dump data path(OPTIONAL default: ./rsync_dump)
+        -l     -- local log path(OPTIONAL default: ./log)
+        -b     -- max batch number when port rsync dump data (OPTIONAL default: 512)
+        -d     -- daemonize(OPTIONAL)
+        -e     -- exit(return -1) if dbsync start(OPTIONAL)
+        example: ./pika_port -t 127.0.0.1 -p 12345 -i 127.0.0.1 -o 9221 -m 127.0.0.1 -n 6379 -x 7 -f 0 -s 0 -w abc -l ./log -r ./rsync_dump -b 512 -d -e
 ```
 
 #### 导入 source 到 dest
+
+这里写入 shell 方便修改记录参数；
+如果是大量数据请自行修改参数 -r 和 -l 用于修改存储数据的文件夹位置。  
 ```
 [root@todis-client ~]# cat source_to_todis.sh 
 #!/bin/bash
