@@ -7,8 +7,11 @@
 
 
 涉及到 3 台主机
-pika-port 所在主机
+
+pika-port: 执行 pika-port 具体操作主机
+
 source：导出数据的 pika 所在主机
+
 dest：  导入数据的 todis 所在主机
 
 ## 1、下载 pika_port 安装依赖
