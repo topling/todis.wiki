@@ -56,7 +56,7 @@ Usage:
         example: ./pika_port -t 127.0.0.1 -p 12345 -i 127.0.0.1 -o 9221 -m 127.0.0.1 -n 6379 -x 7 -f 0 -s 0 -w abc -l ./log -r ./rsync_dump -b 512 -d -e
 ```
 
-#### 导入 source 到 dest
+#### 同步 source 到 dest
 
 这里写入 shell 方便修改记录参数；
 如果是大量数据请自行修改参数 -r 和 -l 用于修改存储数据的文件夹位置。  
