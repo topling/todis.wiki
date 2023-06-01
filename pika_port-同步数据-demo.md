@@ -15,6 +15,8 @@ source：导出数据的 pika 所在主机
 dest：  导入数据的 todis 所在主机
 
 ## 1、下载 pika_port 安装依赖
+这里是我们自己编译的一个程序，如果你的主机执行有问题，可能是不兼容，请自行下载编译。
+编译参考：https://github.com/Axlgrep/pika-tools/tree/master/pika-port
 ```
 yum install glog rsync -y
 
@@ -81,7 +83,3 @@ ${pika_port_bin} -t ${pika_port_ip} -p ${pika_port_port} -i ${source_ip} -o ${so
 ```
 sh source_to_todis.sh
 ```
-
-
-参考网址：https://github.com/Axlgrep/pika-tools/tree/master/pika-port
-
