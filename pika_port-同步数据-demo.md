@@ -1,14 +1,14 @@
 
 ---
-### 执行主机磁盘空间要够大，会 copy source 的一份数据
+### 执行 pika_port 主机磁盘空间要够大，会 copy source 的一份数据
 ---
 
-本文目的是使用 pika-port 完成数据导入 todis，同时使用 redis 完成基本校验过程。
+本文目的是使用 pika_port 完成数据导入 todis，同时使用 redis 完成基本校验过程。
 
 
 涉及到 3 台主机
 
-pika-port: 执行 pika-port 具体操作主机
+pika_port: 执行 pika_port 具体操作主机
 
 source：导出数据的 pika 所在主机
 
@@ -23,6 +23,12 @@ chmod +x pika_port
 ```
 
 ## 2、pika-port 导入数据用法
+pika-port 输出以下内容表示可以 ctrl+c 停止同步了。
+```
+I0531 18:13:45.426935 10317 binlog_receiver_thread.cc:41] Master Binlog Sender: 10.0.14.205 connecting
+I0531 18:13:45.426977 10317 pika_port.cc:212] Start Sync...
+I0531 18:13:45.427027 10317 master_conn.cc:258] BinlogReceiverThread AccessHandle succeeded, My server id: 2, Master auth server id: 2
+```
 
 #### 启动 redis-server
 **这里 redis-server 也是在 pika-port 所在主机启动，大量数据时需要注意，内存很可能不够。**
