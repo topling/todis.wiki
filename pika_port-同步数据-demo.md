@@ -15,13 +15,22 @@ source：导出数据的 pika 所在主机
 dest：  导入数据的 todis 所在主机
 
 ## 1、下载 pika_port 安装依赖
-这里是我们自己编译的一个程序，如果你的主机执行有问题，可能是不兼容，请自行下载编译。
-编译参考：https://github.com/Axlgrep/pika-tools/tree/master/pika-port
+这里是我们自己使用 almalinux8.6 编译的一个程序，如果你的主机有任何执行问题，可能是不兼容，请自行下载编译。
 ```
 yum install glog rsync -y
 
 wget https://todis-tar-and-tools.oss-cn-qingdao.aliyuncs.com/tools/pika_port
 chmod +x pika_port
+```
+
+自己编译操作
+https://github.com/Axlgrep/pika-tools/tree/master/pika-port
+```
+git clone https://github.com/Axlgrep/pika-tools.git
+
+cd ./pika-tools/pika-port/
+
+sh build3.sh
 ```
 
 ## 2、pika-port 导入数据用法
