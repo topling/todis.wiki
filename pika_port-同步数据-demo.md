@@ -35,6 +35,7 @@ sh build3.sh
 
 ## 2、pika-port 导入数据用法
 pika-port 输出以下内容表示已基本完成磁盘 sst 数据同步，开始执行增量同步操作。
+
 pika_port 进行增量同步是持续性的，不会断的，这个时候可以在源库上使用 info replication 查看slave 的 lag 来确定延迟。
 ```
 I0531 18:13:45.426935 10317 binlog_receiver_thread.cc:41] Master Binlog Sender: 10.0.14.205 connecting
