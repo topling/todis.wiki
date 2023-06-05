@@ -114,3 +114,46 @@ cp output_3.0.16/bin/pika /todis/bin/pika
 
 sh /todis/todis.sh 
 ```
+
+## 使用 memtrie_benchmark 写入测试数据
+```
+yum install docker -y
+
+docker run --rm redislabs/memtier_benchmark:latest --help
+```
+
+set.sh 脚本
+使用docker：redislabs/memtier_benchmark:latest
+
+num 是写入各类型数据数量
+host 是目标 ip
+port 是端口
+```
+#!/bin/bash
+
+host=10.0.14.203
+host=10.0.14.205
+port=6379
+
+num=100000
+
+bin=./memtier_benchmark
+bin="docker run --rm redislabs/memtier_benchmark:latest"
+
+commom_param="-t 8 -c 1 -s ${host} -p ${port} --distinct-client-seed --random-data --data-size=128 --hide-histogram --key-minimum=1 --key-maximum=100000000 -n ${num}"
+
+echo start set
+${bin} ${commom_param} --command="set   __key__ __data__" --key-prefix="kv_"
+
+echo start lpush
+${bin} ${commom_param} --command="lpush __key__ __data__" --key-prefix="list_" 
+
+echo start sadd
+${bin} ${commom_param} --command="sadd  __key__ __data__" --key-prefix="set_" 
+
+echo start zadd
+${bin} ${commom_param} --command="zadd  __key__ __key__ __data__" --key-prefix="" 
+
+echo start hset
+${bin} ${commom_param} --command="hset  __key__ __key__ __data__" --key-prefix="hash_"
+```
