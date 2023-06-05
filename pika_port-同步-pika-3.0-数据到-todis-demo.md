@@ -124,6 +124,9 @@ sh /todis/todis.sh
 ```
 
 ## 使用 memtrie_benchmark 写入测试数据
+memtrie_benchmark 自动生成测试数据
+
+https://github.com/RedisLabs/memtier_benchmark
 ```
 yum install docker -y
 
@@ -131,10 +134,12 @@ docker run --rm redislabs/memtier_benchmark:latest --help
 ```
 
 set.sh 脚本
-使用docker：redislabs/memtier_benchmark:latest
+使用 docker：redislabs/memtier_benchmark:latest
 
 num 是写入各类型数据数量
+
 host 是目标 ip
+
 port 是端口
 
 set.sh 脚本内容
