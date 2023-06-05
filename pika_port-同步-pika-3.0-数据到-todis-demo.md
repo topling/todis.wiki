@@ -128,6 +128,8 @@ set.sh 脚本
 num 是写入各类型数据数量
 host 是目标 ip
 port 是端口
+
+set.sh 脚本内容
 ```
 #!/bin/bash
 
