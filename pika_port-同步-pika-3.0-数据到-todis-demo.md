@@ -5,16 +5,15 @@
 
 本文目的是使用 pika_port 完成数据导入 todis, 通过 pika_port 完成主从同步。
 
+## 1、硬件需求
+涉及到 4 台主机
 
-涉及到 3 台主机
+- pika_port：执行 pika_port 具体操作主机
+- source：   导出数据的 pika 所在主机
+- dest：     导入数据的 todis 所在主机
+- dcompact： 导入数据的 todis 使用的 dcompact
 
-pika_port: 执行 pika_port 具体操作主机
-
-source：导出数据的 pika 所在主机
-
-dest：  导入数据的 todis 所在主机
-
-## 1、下载 pika_port 安装依赖
+## 2、下载 pika_port 安装依赖
 这里是我们自己使用 almalinux8.6 编译的一个程序，如果你的主机有任何执行问题，可能是不兼容，请自行下载编译。
 ```
 yum install glog rsync -y
@@ -33,7 +32,9 @@ cd ./pika-tools/pika-port/
 sh build3.sh
 ```
 
-## 2、pika-port 导入数据用法
+## 3、启动一台 todis 服务
+具体操作参考 https://github.com/topling/todis/wiki/centos7-todis-demo
+## 4、pika-port 导入数据用法
 pika-port 输出以下内容表示已基本完成磁盘 sst 数据同步。
 ```
 I0531 18:13:45.426935 10317 binlog_receiver_thread.cc:41] Master Binlog Sender: 10.0.14.205 connecting
