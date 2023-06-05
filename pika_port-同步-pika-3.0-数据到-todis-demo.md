@@ -82,7 +82,7 @@ pika_port_ip=10.0.14.195
 pika_port_port=9223
 source_ip=10.0.14.192
 source_port=6379
-source_pass=source-password
+source_pass=5a7a417f57f24492a9b1773353d34284
 dest_ip=10.0.14.194
 dest_port=6379
 
