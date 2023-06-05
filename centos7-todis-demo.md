@@ -49,6 +49,8 @@ sed -e "s/todis_dcompact_ip/192.168.1.3/g" -i /todis/conf/side-plugin.json
 #### 2.2 安装 nfs
 todis 使用分布式 compact，需要配置 nfs 服务
 当前配置默认是 todis 所在主机提供该服务
+
+nfs-server (todis)
 ```
 sudo yum install epel-release -y 
 sudo yum install libaio libcurl nfs-utils -y
@@ -59,6 +61,15 @@ sudo sed -i  's/#\[nfsd\]/\[nfsd\]/g' /etc/nfs.conf
 sudo sed -i  's/# threads=8/threads=64/g' /etc/nfs.conf
 sudo systemctl enable --now nfs-server
 ```
+
+nfs-client(dcompact)
+这里属于性能优化，处理，简单测试可忽略。
+```
+sudo bach -c 'echo "options sunrpc tcp_slot_table_entries=128" >> /etc/modprobe.d/sunrpc.conf'
+sudo bach -c 'echo "options sunrpc tcp_max_slot_table_entries=128" >>  /etc/modprobe.d/sunrpc.conf'
+sudo sysctl -w sunrpc.tcp_slot_table_entries=128
+```
+
 
 #### 2.3 启动服务
 ```
