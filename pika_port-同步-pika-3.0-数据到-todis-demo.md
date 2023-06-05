@@ -131,13 +131,11 @@ port 是端口
 ```
 #!/bin/bash
 
-host=10.0.14.203
 host=10.0.14.205
 port=6379
 
 num=100000
 
-bin=./memtier_benchmark
 bin="docker run --rm redislabs/memtier_benchmark:latest"
 
 commom_param="-t 8 -c 1 -s ${host} -p ${port} --distinct-client-seed --random-data --data-size=128 --hide-histogram --key-minimum=1 --key-maximum=100000000 -n ${num}"
