@@ -96,3 +96,21 @@ sh source_to_todis.sh
 ```
 
 参考文档：https://github.com/OpenAtomFoundation/pika/wiki/%e5%a6%82%e4%bd%95%e5%8d%87%e7%ba%a7%e5%88%b0Pika3.1%e6%88%963.2
+
+# 附件
+## 自己启动一个pika 3.0.16 服务
+```
+sudo yum install -y gflags glog libaio zstd
+
+wget https://todis-tar-and-tools.oss-cn-qingdao.aliyuncs.com/todis-centos7.tar.gz
+
+sudo tar xf todis-centos7.tar.gz -C /
+
+wget https://github.com/OpenAtomFoundation/pika/releases/download/v3.0.16/pika-linux-x86_64-v3.0.16.tar.bz2
+
+tar xf pika-linux-x86_64-v3.0.16.tar.bz2
+
+cp output_3.0.16/bin/pika /todis/bin/pika
+
+sh /todis/todis.sh 
+```
