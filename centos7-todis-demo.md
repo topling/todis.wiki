@@ -63,7 +63,7 @@ sudo systemctl enable --now nfs-server
 ```
 
 nfs-client(dcompact)
-这里属于性能优化，处理，简单测试可忽略。
+这里属于性能优化处理，简单测试可忽略。
 ```
 sudo bach -c 'echo "options sunrpc tcp_slot_table_entries=128" >> /etc/modprobe.d/sunrpc.conf'
 sudo bach -c 'echo "options sunrpc tcp_max_slot_table_entries=128" >>  /etc/modprobe.d/sunrpc.conf'
