@@ -16,12 +16,14 @@
 ## 2、下载 pika_port 安装依赖
 这里是我们自己使用 centos7 编译的一个程序，如果你的主机有任何执行问题，可能是不兼容，请自行下载编译。
 ```
-yum install glog rsync git gcc-c++ libstdc++-devel -y
+yum install glog rsync git gcc-c++ libstdc++-devel lz4 libzstd -y
 
 git clone https://github.com/gflags/gflags.git
 cd gflags
 git checkout v2.0
 ./configure && make && sudo make install
+
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 
 wget https://todis-tar-and-tools.oss-cn-qingdao.aliyuncs.com/tools/pika_port
 chmod +x pika_port
