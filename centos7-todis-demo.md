@@ -15,7 +15,7 @@ sudo tar xf todis-centos7.tar.gz -C /
 
 **zstd 必须安装，否则运行中间可能出错**
 ```
-sudo yum install -y gflags glog libaio zstd
+sudo yum install -y gflags glog libaio zstd rsync
 ```
 
 ## 2、主机 1: 启动 todis
