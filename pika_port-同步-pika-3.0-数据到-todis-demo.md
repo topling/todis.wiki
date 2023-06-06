@@ -25,6 +25,8 @@ chmod +x pika_port
 自己编译操作
 https://github.com/Axlgrep/pika-tools/tree/master/pika-port
 ```
+yum install -y git gcc-c++ libstdc++-devel glog-devel
+
 git clone https://github.com/Axlgrep/pika-tools.git
 
 cd ./pika-tools/pika-port/
