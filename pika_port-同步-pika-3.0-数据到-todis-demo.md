@@ -143,6 +143,8 @@ https://github.com/RedisLabs/memtier_benchmark
 ```
 sudo yum install docker -y
 
+yum update systemd
+
 systemctl restart docker
 
 sudo docker run --rm redislabs/memtier_benchmark:latest --help
