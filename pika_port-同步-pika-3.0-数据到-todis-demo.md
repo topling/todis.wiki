@@ -5,7 +5,7 @@
 
 本文目的是使用 pika_port 完成数据导入 todis, 通过 pika_port 完成主从同步。 测试环境为 centos7.3。
 
-如需自己启动一个 pika3.0.16 版本，参照 https://github.com/topling/todis/wiki/%E5%90%AF%E5%8A%A8-pika3.0.16-%E6%9C%8D%E5%8A%A1
+如需自己启动一个 pika3.0.16 版本，参照 [测试环境启动 pika3.0.16 服务](https://github.com/topling/todis/wiki/%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83%E5%90%AF%E5%8A%A8-pika3.0.16-%E6%9C%8D%E5%8A%A1)
 
 ## 1、硬件需求
 涉及到 4 台主机
