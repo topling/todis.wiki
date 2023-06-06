@@ -108,7 +108,7 @@ sh source_to_todis.sh
 # 附件
 ## 自己启动一个pika 3.0.16 服务
 ```
-sudo yum install -y gflags glog libaio zstd
+sudo yum install -y gflags glog libaio zstd lbzip2
 
 wget https://todis-tar-and-tools.oss-cn-qingdao.aliyuncs.com/todis-centos7.tar.gz
 
