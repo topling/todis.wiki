@@ -14,7 +14,7 @@
 - dcompact： 导入数据的 todis 使用的 dcompact
 
 ## 2、下载 pika_port 安装依赖
-这里是我们自己使用 centos7 编译的一个程序，如果你的主机有任何执行问题，可能是不兼容，请自行下载编译。
+这里是我们自己使用 centos7 编译的一个程序，如果你的主机有任何执行问题，可能是不兼容，请以下步骤自行编译。
 ```
 yum install glog rsync git gcc-c++ libstdc++-devel lz4 libzstd -y
 
