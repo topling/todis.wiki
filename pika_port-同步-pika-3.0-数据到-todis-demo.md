@@ -128,9 +128,9 @@ memtrie_benchmark 自动生成测试数据
 
 https://github.com/RedisLabs/memtier_benchmark
 ```
-yum install docker -y
+sudo yum install docker -y
 
-docker run --rm redislabs/memtier_benchmark:latest --help
+sudo docker run --rm redislabs/memtier_benchmark:latest --help
 ```
 
 set.sh 脚本
@@ -142,7 +142,7 @@ host 是目标 ip
 
 port 是端口
 
-set.sh 脚本内容
+sudo bash set.sh 脚本内容
 ```
 #!/bin/bash
 
