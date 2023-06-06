@@ -14,7 +14,7 @@
 - dcompact： 导入数据的 todis 使用的 dcompact
 
 ## 2、下载 pika_port 安装依赖
-这里是我们自己使用 almalinux8.6 编译的一个程序，如果你的主机有任何执行问题，可能是不兼容，请自行下载编译。
+这里是我们自己使用 centos7 编译的一个程序，如果你的主机有任何执行问题，可能是不兼容，请自行下载编译。
 ```
 yum install glog rsync -y
 
@@ -131,6 +131,8 @@ memtrie_benchmark 自动生成测试数据
 https://github.com/RedisLabs/memtier_benchmark
 ```
 sudo yum install docker -y
+
+systemctl restart docker
 
 sudo docker run --rm redislabs/memtier_benchmark:latest --help
 ```
