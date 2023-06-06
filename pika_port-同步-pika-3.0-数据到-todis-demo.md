@@ -3,7 +3,7 @@
 ### 执行 pika_port 主机磁盘空间要够大，会 copy source 的一份数据
 ---
 
-本文目的是使用 pika_port 完成数据导入 todis, 通过 pika_port 完成主从同步。
+本文目的是使用 pika_port 完成数据导入 todis, 通过 pika_port 完成主从同步。 测试环境为 centos7.3。
 
 ## 1、硬件需求
 涉及到 4 台主机
