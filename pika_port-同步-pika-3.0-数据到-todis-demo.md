@@ -82,9 +82,9 @@ Usage:
 #### 同步 source 到 dest
 
 这里写入 shell 方便修改记录参数；
-如果是大量数据请自行修改参数 -r 和 -l 用于修改存储数据的文件夹位置。  
+如果是大量数据请自行修改参数 `-r` 和 `-l` 用于修改存储数据的文件夹位置。  
 ```
-[root@todis-client ~]# cat source_to_todis.sh 
+[root@todis-client ~]# vim source_to_todis.sh 
 #!/bin/bash
 
 pika_port_bin=/root/pika_port
