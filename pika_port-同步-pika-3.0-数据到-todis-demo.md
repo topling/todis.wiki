@@ -17,16 +17,10 @@
 ### 2.1 下载编译好的二进制程序（centos7）
 我们为 centos7 预编译了 pika_port，您可以直接下载使用：
 ```
-yum install glog rsync git gcc-c++ libstdc++-devel lz4 libzstd -y
+yum install glog rsync gflags -y
 
-git clone https://github.com/gflags/gflags.git
-cd gflags
-git checkout v2.0
-./configure && make && sudo make install
-
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib # gflags
-
-wget https://todis-tar-and-tools.oss-cn-qingdao.aliyuncs.com/tools/pika_port
+wget https://todis-tar-and-tools.oss-cn-qingdao.aliyuncs.com/tools/pika_port.gz
+gzip -d pika_port.gz
 chmod +x pika_port
 ```
 
