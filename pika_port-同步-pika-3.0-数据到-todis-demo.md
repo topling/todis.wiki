@@ -137,6 +137,8 @@ sudo sh /todis/todis.sh
 ## 使用 memtrie_benchmark 写入测试数据
 memtrie_benchmark 自动生成测试数据
 
+这里使用 docker 环境，如果不方便使用，可以自行编译 memtier_benchmark
+
 https://github.com/RedisLabs/memtier_benchmark
 ```
 sudo yum install docker -y
