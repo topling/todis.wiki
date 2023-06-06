@@ -63,7 +63,8 @@ sudo systemctl enable --now nfs-server
 ```
 
 nfs-client(dcompact)
-这里属于性能优化处理，简单测试可忽略。
+分布式 compact 计算结点，在大规模部署中，多个 todis 服务共享同一组分布式 compact 结点，实现平峰错谷，资源共享，降低整体的硬件成本
+> 要禁用分布式 compact，需要修改 side-plugin.json
 ```
 sudo bash -c 'echo "options sunrpc tcp_slot_table_entries=128" >> /etc/modprobe.d/sunrpc.conf'
 sudo bash -c 'echo "options sunrpc tcp_max_slot_table_entries=128" >>  /etc/modprobe.d/sunrpc.conf'
