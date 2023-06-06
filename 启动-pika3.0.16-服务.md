@@ -1,13 +1,13 @@
-## 自己启动一个pika 3.0.16 服务
+**本文档目的是方便启动 pika3.0.16 服务，仅用于测试环境。**
+
+## 1、启动 pika3.0.16 服务
 ```
 sudo yum install -y gflags glog libaio zstd lbzip2
 
 wget https://todis-tar-and-tools.oss-cn-qingdao.aliyuncs.com/todis-centos7.tar.gz
-
 sudo tar xf todis-centos7.tar.gz -C /
 
 wget https://github.com/OpenAtomFoundation/pika/releases/download/v3.0.16/pika-linux-x86_64-v3.0.16.tar.bz2
-
 tar xf pika-linux-x86_64-v3.0.16.tar.bz2
 
 sudo cp output/bin/pika /todis/bin/pika
@@ -15,7 +15,7 @@ sudo cp output/bin/pika /todis/bin/pika
 sudo sh /todis/todis.sh 
 ```
 
-## 使用 memtrie_benchmark 写入测试数据
+## 2、使用 memtrie_benchmark 写入测试数据
 memtrie_benchmark 自动生成测试数据
 
 这里使用 docker 环境，如果不方便使用，可以自行编译 memtier_benchmark
