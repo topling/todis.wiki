@@ -23,7 +23,7 @@ cd gflags
 git checkout v2.0
 ./configure && make && sudo make install
 
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib # gflags
 
 wget https://todis-tar-and-tools.oss-cn-qingdao.aliyuncs.com/tools/pika_port
 chmod +x pika_port
