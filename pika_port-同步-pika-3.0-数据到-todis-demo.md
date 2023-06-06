@@ -105,6 +105,8 @@ dest_port=6379
 
 rm rsync_dump/ log/ -rf
 
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib #gflags
+
 ${pika_port_bin} -t ${pika_port_ip} -p ${pika_port_port} -i ${source_ip} -o ${source_port} -m ${dest_ip} -n ${dest_port} -f 0 -s 0 -w ${source_pass}
 ```
 
