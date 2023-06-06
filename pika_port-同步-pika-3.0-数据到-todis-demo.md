@@ -118,7 +118,7 @@ wget https://github.com/OpenAtomFoundation/pika/releases/download/v3.0.16/pika-l
 
 tar xf pika-linux-x86_64-v3.0.16.tar.bz2
 
-cp output_3.0.16/bin/pika /todis/bin/pika
+cp output/bin/pika /todis/bin/pika
 
 sh /todis/todis.sh 
 ```
