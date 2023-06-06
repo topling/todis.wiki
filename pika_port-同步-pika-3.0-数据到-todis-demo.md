@@ -13,8 +13,9 @@
 - dest：     导入数据的 todis 所在主机
 - dcompact： 导入数据的 todis 使用的 dcompact
 
-## 2、下载 pika_port 安装依赖
-这里是我们自己使用 centos7 编译的一个程序，如果你的主机有任何执行问题，可能是不兼容，请以下步骤自行编译。
+## 2、获取 pika_port
+### 2.1 下载编译好的二进制程序（centos7）
+我们为 centos7 预编译了 pika_port，您可以直接下载使用：
 ```
 yum install glog rsync git gcc-c++ libstdc++-devel lz4 libzstd -y
 
@@ -29,15 +30,13 @@ wget https://todis-tar-and-tools.oss-cn-qingdao.aliyuncs.com/tools/pika_port
 chmod +x pika_port
 ```
 
-自己编译操作
+## 自己编译操作
+如果你的主机有任何执行问题，可能是不兼容，请以下步骤自行编译。
 https://github.com/Axlgrep/pika-tools/tree/master/pika-port
 ```
 yum install -y git gcc-c++ libstdc++-devel glog-devel
-
 git clone https://github.com/Axlgrep/pika-tools.git
-
 cd ./pika-tools/pika-port/
-
 sh build3.sh
 ```
 
