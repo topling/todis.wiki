@@ -146,7 +146,7 @@ sudo bash set.sh 脚本内容
 ```
 #!/bin/bash
 
-host=10.0.14.205
+host=10.0.14.205 #注意这里ip地址不要使用localhost, 这里运行了docker localhost指向了 docker:memtier_benchmark
 port=6379
 
 num=100000
@@ -169,4 +169,20 @@ ${bin} ${commom_param} --command="zadd  __key__ __key__ __data__" --key-prefix="
 
 echo start hset
 ${bin} ${commom_param} --command="hset  __key__ __key__ __data__" --key-prefix="hash_"
+```
+
+host 使用 localhost 错误如下
+```
+start set
+Writing results to stdout
+[RUN #1] Preparing benchmark client...
+[RUN #1] Launching threads now...
+Connection error: Connection refused
+Connection error: Connection refused
+Connection error: Connection refused
+Connection error: Connection refused
+Connection error: Connection refused
+Connection error: Connection refused
+Connection error: Connection refused
+Connection error: Connection refused
 ```
