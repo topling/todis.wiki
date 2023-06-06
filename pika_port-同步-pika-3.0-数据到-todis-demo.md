@@ -25,7 +25,7 @@ chmod +x pika_port
 ```
 
 ## 自己编译操作
-如果你的主机有任何执行问题，可能是不兼容，请以下步骤自行编译。
+如果你的主机有任何执行问题，可能是不兼容，请参照以下步骤自行编译。
 https://github.com/Axlgrep/pika-tools/tree/master/pika-port
 ```
 yum install -y git gcc-c++ libstdc++-devel glog-devel
