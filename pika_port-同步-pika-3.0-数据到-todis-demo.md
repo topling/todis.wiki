@@ -120,7 +120,7 @@ tar xf pika-linux-x86_64-v3.0.16.tar.bz2
 
 sudo cp output/bin/pika /todis/bin/pika
 
-sh /todis/todis.sh 
+sudo sh /todis/todis.sh 
 ```
 
 ## 使用 memtrie_benchmark 写入测试数据
