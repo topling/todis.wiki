@@ -78,10 +78,10 @@ sudo sh /todis/todis.sh
 sudo sh /todis/dcompact.sh
 ```
 
-4、数据迁移
+## 4、数据迁移
 请参考：[[从 pika 迁移到 todis | pika_port-同步-pika-3.0-数据到-todis]]
 
-5、todis 相关目录
+## 5、todis 相关目录
 ```
 /todis         todis 安装目录
 /todis/data    todis 数据
