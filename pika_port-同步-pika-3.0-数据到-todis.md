@@ -1,4 +1,3 @@
-
 ---
 ### 执行 pika_port 主机磁盘空间要够大，会 copy source 的一份数据
 ---
@@ -36,7 +35,7 @@ sh build3.sh
 ```
 
 ## 3、启动一台 todis 服务
-具体操作参考 https://github.com/topling/todis/wiki/centos7-todis-demo
+具体操作参考 https://github.com/topling/todis/wiki/todis-on-centos7
 ## 4、pika-port 导入数据用法
 pika-port 输出以下内容表示已基本完成磁盘 sst 数据同步。
 ```
