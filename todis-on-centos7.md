@@ -1,14 +1,14 @@
-## 1、前提条件
-### 1.1、硬件需求
+## 1、前置依赖
+### 1.1、系统需求
 - 主机 1 （用作 todis 服务，系统 CentOS 7）
 - 主机 2 （用作 dcompact 服务，系统 CentOS 7）
 
+关于 **数据迁移：[从 pika 迁移到 todis](https://github.com/topling/todis/wiki/pika_port-%E5%90%8C%E6%AD%A5-pika-3.0-%E6%95%B0%E6%8D%AE%E5%88%B0-todis)**
 
 ### 1.2、下载安装 todis 软件包和依赖（两台主机都需要）
 下载
 ```
 wget https://todis-tar-and-tools.oss-cn-qingdao.aliyuncs.com/todis-centos7.tar.gz
-
 sudo tar xf todis-centos7.tar.gz -C /
 ```
 安装依赖
@@ -54,7 +54,6 @@ nfs-server (todis)
 ```
 sudo yum install epel-release -y 
 sudo yum install libaio libcurl nfs-utils -y
-
 sudo bash -c "echo '/todis/data *(rw,async,no_root_squash,fsid=1,insecure)' >> /etc/exports"
 # 增加服务器线程数
 sudo sed -i  's/#\[nfsd\]/\[nfsd\]/g' /etc/nfs.conf
@@ -76,7 +75,6 @@ sudo sysctl -w sunrpc.tcp_slot_table_entries=128
 ```
 sudo sh /todis/todis.sh
 ```
-
 
 ## 3、主机 2: 启动 dcompact
 输出错误信息 log 为：/todis/stdlog/stderr. 方便调试可以注释掉脚本输出重定向
