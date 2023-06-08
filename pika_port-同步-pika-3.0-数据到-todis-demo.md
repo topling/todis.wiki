@@ -107,4 +107,4 @@ ${pika_port_bin} -t ${pika_port_ip} -p ${pika_port_port} -i ${source_ip} -o ${so
 sh source_to_todis.sh
 ```
 
-参考文档：https://github.com/OpenAtomFoundation/pika/wiki/%e5%a6%82%e4%bd%95%e5%8d%87%e7%ba%a7%e5%88%b0Pika3.1%e6%88%963.2
+参考：[pika_port 官方文档](https://github.com/OpenAtomFoundation/pika/wiki/%e5%a6%82%e4%bd%95%e5%8d%87%e7%ba%a7%e5%88%b0Pika3.1%e6%88%963.2)
