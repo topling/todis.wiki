@@ -3,8 +3,6 @@
 - 主机 1 （用作 todis 服务，系统 CentOS 7）
 - 主机 2 （用作 dcompact 服务，系统 CentOS 7）
 
-关于 **数据迁移：[从 pika 迁移到 todis](https://github.com/topling/todis/wiki/pika_port-%E5%90%8C%E6%AD%A5-pika-3.0-%E6%95%B0%E6%8D%AE%E5%88%B0-todis)**
-
 ### 1.2、下载安装 todis 软件包和依赖（两台主机都需要）
 下载
 ```
@@ -44,13 +42,11 @@ sed -e "s/todis_instance_01/todis_instance_01/g" -i /todis/conf/side-plugin.json
 sed -e "s/todis_instance_ip/192.168.1.2/g" -i /todis/conf/side-plugin.json
 sed -e "s/todis_dcompact_ip/192.168.1.3/g" -i /todis/conf/side-plugin.json
 ```
-
-
 #### 2.2 安装 nfs
 todis 使用分布式 compact，需要配置 nfs 服务
 当前配置默认是 todis 所在主机提供该服务
 
-nfs-server (todis)
+**nfs-server (todis)**
 ```
 sudo yum install epel-release -y 
 sudo yum install libaio libcurl nfs-utils -y
@@ -61,7 +57,7 @@ sudo sed -i  's/# threads=8/threads=64/g' /etc/nfs.conf
 sudo systemctl enable --now nfs-server
 ```
 
-nfs-client(dcompact)
+**nfs-client (dcompact)**
 
 分布式 compact 计算结点，在大规模部署中，多个 todis 服务共享同一组分布式 compact 结点，实现平峰错谷，资源共享，降低整体的硬件成本
 > 要禁用分布式 compact，需要修改 side-plugin.json
@@ -82,8 +78,10 @@ sudo sh /todis/todis.sh
 sudo sh /todis/dcompact.sh
 ```
 
-# 附件说明
-#### todis 相关目录
+4、数据迁移
+请参考：[[从 pika 迁移到 todis | pika_port-同步-pika-3.0-数据到-todis]]
+
+5、todis 相关目录
 ```
 /todis         todis 安装目录
 /todis/data    todis 数据
